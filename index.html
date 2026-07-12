@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Chapters — Home</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="signin.css">
+    <link rel="stylesheet" href="mobileresponsiveness.css">
+    <link href="https://fonts.googleapis.com/css2?family=Clicker+Script&family=Playfair+Display:wght@400;500;600&family=Sanchez&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="logo-container">
+            <img src="IMAGES/cc-logo.png" alt="Logo" class="logo-img" onclick="window.location.href='index.html';">
+            <span class="logo-text">Coffee Chapters</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="cart.html" class="cart-link">🛒(<span id="cart-count">0</span>)</a></li>
+        </ul>
+        <div class="nav">
+            <button onclick="window.location.href='signin.html'" class="btn-signin">Sign in</button>
+            <button onclick="window.location.href='signup.html'" class="btn-signup">Sign Up</button>
+        </div>
+    </nav>
+</header>
+
+
+<div class="hamburger" id="hamburger">&#9776;</div>
+
+
+<div id="side-menu">
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="cart.html" class="cart-link">🛒(<span id="cart-count">0</span>)</a></li>
+        <li><button onclick="window.location.href='signin.html'" class="sign-in-btn">Sign in</button></li>
+        <li><button onclick="window.location.href='signup.html'" class="sign-up-btn">Sign Up</button></li>
+    </ul>
+</div>
+
+<script>
+    const hamburger = document.getElementById('hamburger');
+    const sideMenu = document.getElementById('side-menu');
+
+    hamburger.addEventListener('click', () => {
+        sideMenu.classList.toggle('open');
+    });
+
+
+    window.addEventListener('click', (e) => {
+        if (!sideMenu.contains(e.target) && !hamburger.contains(e.target)) {
+            sideMenu.classList.remove('open');
+        }
+    });
+</script>
+
+
+<section class="home" style="background-image: url('IMAGES/homebg.jpeg');">
+    <div class="home-content">
+        <h3>Your story begins here with</h3>
+        <h1>Coffee Chapters</h1>
+        <h3>Every cup & shared book creates ripples of <br>change, empowering individuals and <br>communities through meaningful interaction.</h3>
+        <a href="menu.html" class="btn"><b>Order Now</b></a>
+    </div>
+
+</section>
+    
+    <section class="home1">
+        <div class="home1-content">
+            <!-- Left Side - Photo Carousel -->
+            <div class="carousel-section">
+                <div class="carousel-container">
+                    <div class="carousel-wrapper">
+                        <div class="carousel-track" id="carouselTrack">
+                            <div class="carousel-slide">
+                                <img src="IMAGES/PISTACHIO-MAIN.jpg" alt="Pistachio Latte">
+                            </div>
+                            <div class="carousel-slide">
+                                <img src="IMAGES/PISTACHIO2.jpg" alt="Puto Bumbong Latte">
+                            </div>
+                            <div class="carousel-slide">
+                                <img src="IMAGES/PISTACHIO3.jpg" alt="Buko Pandan Latte">
+                            </div>
+                            <div class="carousel-slide">
+                                <img src="IMAGES/PISTACHIO4.jpg" alt="Bibingka Cheesecake">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Navigation Buttons -->
+                    <button class="carousel-btn prev-btn" id="prevBtn">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="carousel-btn next-btn" id="nextBtn">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                
+                <!-- Dots Indicators -->
+                <div class="carousel-dots" id="carouselDots"></div>
+            </div>
+            
+            <!-- Right Side - Text Content -->
+            <div class="text-section">
+                <div class="brand-name">PISTACHIO</div>
+                <h1 class="main-title">
+                    Drinks
+                    <span>Coming soon!</span>
+                </h1>
+                <div class="coming-soon-badge">
+                    <i class="fas fa-clock" style="margin-right: 8px;"></i>
+                    MARCH 31
+                </div>
+                <p class="description">
+                    Experience the perfect blend of premium pistachio and artisanal craftsmanship. 
+                    Our new drink collection is almost here, bringing you unforgettable flavors and moments of pure delight.
+                    <br><br>
+                    <b><i>Every chapter gets better.</i></b>
+                </p>
+                <button class="notify-btn" onclick="alert('Thank you! We\'ll notify you when we launch.')">
+                    <i class="fas fa-bell" style="margin-right: 8px;"></i>
+                    Notify Me
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Carousel Configuration
+        const track = document.getElementById('carouselTrack');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const dotsContainer = document.getElementById('carouselDots');
+
+        let currentIndex = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const totalSlides = slides.length;
+        let autoPlayInterval;
+
+        // Function to update carousel position
+        function updateCarousel() {
+            const slideWidth = slides[0].offsetWidth;
+            const transformAmount = -(currentIndex * slideWidth);
+            track.style.transform = `translateX(${transformAmount}px)`;
+            
+            // Update dots
+            updateDots();
+            
+            // Update button states
+            updateButtons();
+        }
+
+        // Function to update dots indicators
+        function updateDots() {
+            const dots = document.querySelectorAll('.dot');
+            dots.forEach((dot, index) => {
+                if (index === currentIndex) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        // Function to update button states
+        function updateButtons() {
+            if (currentIndex <= 0) {
+                prevBtn.style.opacity = '0.5';
+                prevBtn.style.cursor = 'not-allowed';
+            } else {
+                prevBtn.style.opacity = '1';
+                prevBtn.style.cursor = 'pointer';
+            }
+            
+            if (currentIndex >= totalSlides - 1) {
+                nextBtn.style.opacity = '0.5';
+                nextBtn.style.cursor = 'not-allowed';
+            } else {
+                nextBtn.style.opacity = '1';
+                nextBtn.style.cursor = 'pointer';
+            }
+        }
+
+        // Next slide function
+        function nextSlide() {
+            if (currentIndex < totalSlides - 1) {
+                currentIndex++;
+                updateCarousel();
+                resetAutoPlay();
+            }
+        }
+
+        // Previous slide function
+        function prevSlide() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateCarousel();
+                resetAutoPlay();
+            }
+        }
+
+        // Create dots
+        function createDots() {
+            dotsContainer.innerHTML = '';
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('div');
+                dot.classList.add('dot');
+                if (i === currentIndex) {
+                    dot.classList.add('active');
+                }
+                dot.addEventListener('click', () => {
+                    currentIndex = i;
+                    updateCarousel();
+                    resetAutoPlay();
+                });
+                dotsContainer.appendChild(dot);
+            }
+        }
+
+        // Auto-play functionality
+        function startAutoPlay() {
+            if (autoPlayInterval) {
+                clearInterval(autoPlayInterval);
+            }
+            autoPlayInterval = setInterval(() => {
+                if (currentIndex >= totalSlides - 1) {
+                    currentIndex = 0;
+                    updateCarousel();
+                } else {
+                    nextSlide();
+                }
+            }, 5000);
+        }
+
+        function resetAutoPlay() {
+            startAutoPlay();
+        }
+
+        function stopAutoPlay() {
+            if (autoPlayInterval) {
+                clearInterval(autoPlayInterval);
+            }
+        }
+
+        // Handle window resize
+        function handleResize() {
+            updateCarousel();
+        }
+
+        // Initialize carousel
+        function initCarousel() {
+            createDots();
+            updateCarousel();
+            startAutoPlay();
+            
+            // Add event listeners
+            prevBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                prevSlide();
+            });
+            
+            nextBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                nextSlide();
+            });
+            
+            window.addEventListener('resize', () => {
+                handleResize();
+            });
+            
+            // Pause auto-play on hover
+            const carouselContainer = document.querySelector('.carousel-container');
+            carouselContainer.addEventListener('mouseenter', stopAutoPlay);
+            carouselContainer.addEventListener('mouseleave', startAutoPlay);
+        }
+
+        // Wait for DOM to load
+        document.addEventListener('DOMContentLoaded', initCarousel);
+    </script>
+
+</section>
+
+<section class="home2" style="background-color: #2f3133; align-items: center;">
+    <div class="home2-content">
+        <h1>Big Chapter Meals</h1>
+        <br><br>
+        <div class="home-grid" style="text-align: left;">
+            <div class="home-card" onclick="window.location.href='menu.html';">
+                <img src="IMAGES/puto bumbong latte.jpg">
+                <h2>Puto Bumbong Latte</h2>
+                <p>Slow-sautéed beef in garlic mushroom sauce, served with sausage, cured ham, rice, eggs, and spiced vinegar.</p>
+            </div>
+            <div class="home-card"onclick="window.location.href='menu.html';">
+                <img src="IMAGES/buko pandan latte.jpg">
+                <h2>Buko Pandan Latte</h2>
+                <p>Tender beef tapa, perfectly glazed, served with artisanal sausage, cured ham, rice, eggs, and classic ketchup & vinegar.</p>
+
+            </div>
+            <div class="home-card"onclick="window.location.href='menu.html';">
+                <img src="IMAGES/bibingka cheesecake.jpg">
+                <h2>Bibingka Cheesecake</h2>
+                <p>A fusion dessert combining the classic Filipino rice cake's warmth with the rich, creamy texture of New York-style cheesecake..</p>
+
+            </div>
+            <div class="home-card"onclick="window.location.href='menu.html';">
+                <img src="IMAGES/ube halaya cheesecake.jpg">
+                <h2>Ube Halaya Cheesecake</h2>
+                <p>A delightful blend of creamy cheesecake and sweet purple yam jam, topped with whipped cream and toasted coconut flakes.</p>
+            </div>
+        </div>
+    </div>
+
+        
+
+
+</section>
+
+<section class="about-section" id="about">
+  <div class="about-text">
+    <h1>Our Story</h1>
+    <p>Coffee Chapters was born from a heartfelt vision: to craft a sanctuary where anyone could stop, relax, and feel at home.</p>
+  </div>
+  <div class="about-image"></div>
+</section>
+
+
+<footer class="footer-socials">
+  <div class="footer-container">
+
+    <!-- About -->
+    <div class="footer-column about">
+      <img src="IMAGES/cc-logo.png" alt="Coffee Chapters Logo" style="width: 100px;">
+      <h3>Coffee Chapters</h3>
+      <h4>Where every cup tells a story and every book<br>opens a new chapter of discovery.</h4>
+      <ul class="social-links">
+        <li><a href="https://facebook.com/coffeechapters" target="_blank"><i class="fab fa-facebook-f"></i>Coffee Chapters</a></li>
+        <li><a href="https://instagram.com/coffeechapters_" target="_blank"><i class="fab fa-instagram"></i> @coffeechapters_</a></li>
+      </ul>
+      <ul class="social-links">
+        <li><a href="https://tiktok.com/@coffeechapters_" target="_blank"><i class="fab fa-tiktok"></i> @coffeechapters_</a></li>
+      </ul>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-column">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#"><i class="fas fa-home"></i> Home</a></li>
+        <li><a href="#about"><i class="fas fa-info-circle"></i> Abouts</a></li>
+        <li><a href="menu.html"><i class="fas fa-concierge-bell"></i> Menu</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <div class="footer-column" id="contact">
+      <h3>Contact us</h3>
+      <p><a href="https://maps.app.goo.gl/zTk2kvAcnUwTxNs19" target="_blank"><i class="fas fa-map-marker-alt"></i> P. Burgos, Pasay City</a></p>
+      <p><a href="https://maps.app.goo.gl/myuJfYekJvKrRG9d8" target="_blank"><i class="fas fa-map-marker-alt"></i> Taft Ave. Arellano Law School</a></p>
+      <p><a href="mailto:CoffeeChapters2025@gmail.com"><i class="fas fa-envelope"></i> CoffeeChapters2025@gmail.com</a></p>
+      <p><a href="tel:09562343143"><i class="fas fa-phone"></i> 09562343143</a></p>
+    </div>
+
+  </div>
+
+  <!-- Copyright -->
+  <div class="footer-bottom">
+    © COPYRIGHT 2025 COFFEE CHAPTERS ALL RIGHTS RESERVED.
+  </div>
+</footer>
+
+
+
+<script src="script.js"></script>
+<script src="cc.js"></script>
+</body>
+</html>

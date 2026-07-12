@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us — Coffee Chapters</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Lato:wght@300;400;700&family=Clicker+Script&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="signin.css">
+    <link rel="stylesheet" href="mobileresponsiveness.css">
+    <style>
+        * { box-sizing: border-box; }
+
+        /* ── Hero ── */
+        .about-hero {     
+            position: relative;
+            height: 92vh;
+            min-height: 520px;
+            background: url('IMAGES/aboutusbg.jpg') center center / cover no-repeat;
+            display: flex;
+            align-items: flex-end;
+            overflow: hidden;
+        }
+        .about-hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,.15) 0%, rgba(0,0,0,.65) 100%);
+        }
+        .about-hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 0 60px 60px;
+            color: #fff;
+            max-width: 700px;
+        }
+        .about-hero-content .script {
+            font-family: 'Clicker Script', cursive;
+            font-size: 1.6rem;
+            color: #c49a6c;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .about-hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.4rem, 5vw, 3.8rem);
+            font-weight: 500;
+            margin: 0 0 18px;
+            line-height: 1.15;
+        }
+        .about-hero-content p {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: rgba(255,255,255,.88);
+            margin: 0;
+            max-width: 540px;
+        }
+        @media (max-width: 600px) {
+            .about-hero-content { padding: 0 24px 40px; }
+        }
+
+        /* ── Section base ── */
+        .about-body { background: #f5f0eb; }
+        .about-section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 80px 40px;
+        }
+        .section-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #c49a6c;
+            margin-bottom: 12px;
+        }
+        .section-heading {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 3vw, 2.6rem);
+            color: #2f3133;
+            margin: 0 0 20px;
+            font-weight: 500;
+        }
+        .section-body {
+            font-size: 1rem;
+            color: #666;
+            line-height: 1.85;
+            max-width: 680px;
+        }
+        @media (max-width: 600px) {
+            .about-section { padding: 56px 24px; }
+        }
+
+        /* ── Story split ── */
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+        }
+        .story-img {
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            background: url('IMAGES/aboutbg.jpeg') center / cover no-repeat;
+            box-shadow: 0 16px 48px rgba(0,0,0,.14);
+        }
+        @media (max-width: 768px) {
+            .story-grid { grid-template-columns: 1fr; gap: 36px; }
+            .story-img { aspect-ratio: 16/9; }
+        }
+
+        /* ── Values ── */
+        .values-section { background: #2f3133; }
+        .values-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 80px 40px;
+        }
+        .values-inner .section-heading { color: #fff; }
+        .values-inner .section-label { color: #c49a6c; }
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 28px;
+            margin-top: 48px;
+        }
+        .value-card {
+            background: rgba(255,255,255,.06);
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 16px;
+            padding: 32px 28px;
+        }
+        .value-card .icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(196,154,108,.18);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #c49a6c;
+            margin-bottom: 18px;
+        }
+        .value-card h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: #fff;
+            margin: 0 0 10px;
+            font-weight: 500;
+        }
+        .value-card p {
+            font-size: 0.88rem;
+            color: rgba(255,255,255,.6);
+            line-height: 1.7;
+            margin: 0;
+        }
+        @media (max-width: 600px) {
+            .values-inner { padding: 56px 24px; }
+        }
+
+        /* ── Stats strip ── */
+        .stats-strip {
+            background: #c49a6c;
+            padding: 48px 40px;
+        }
+        .stats-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 24px;
+            text-align: center;
+        }
+        .stat-item .num {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.6rem;
+            color: #fff;
+            font-weight: 600;
+            line-height: 1;
+        }
+        .stat-item .lbl {
+            font-size: 0.82rem;
+            color: rgba(255,255,255,.8);
+            margin-top: 6px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        /* ── Team ── */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 28px;
+            margin-top: 48px;
+        }
+        .team-card {
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,.07);
+            text-align: center;
+        }
+        .team-avatar {
+            width: 100%;
+            aspect-ratio: 1;
+            background: #e8ddd3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #c49a6c;
+        }
+        .team-card .info {
+            padding: 20px 16px 24px;
+        }
+        .team-card h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            color: #2f3133;
+            margin: 0 0 4px;
+            font-weight: 500;
+        }
+        .team-card span {
+            font-size: 0.78rem;
+            color: #c49a6c;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        /* ── CTA ── */
+        .about-cta {
+            background: url('IMAGES/homebg.jpeg') center / cover no-repeat;
+            position: relative;
+            text-align: center;
+            padding: 100px 24px;
+        }
+        .about-cta::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(47, 49, 51, 0.82);
+        }
+        .about-cta-inner {
+            position: relative;
+            z-index: 2;
+        }
+        .about-cta h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+            color: #fff;
+            margin: 0 0 14px;
+            font-weight: 500;
+        }
+        .about-cta p {
+            font-size: 1rem;
+            color: rgba(255,255,255,.75);
+            margin: 0 0 36px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.7;
+        }
+        .btn-cta {
+            display: inline-block;
+            background: #c49a6c;
+            color: #fff;
+            text-decoration: none;
+            padding: 14px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .btn-cta:hover { background: #a87d50; transform: translateY(-2px); }
+
+        /* ── Footer ── */
+        .footer-socials { background: #1a1c1e; }
+    </style>
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="logo-container">
+            <img src="IMAGES/cc-logo.png" class="logo-img" onclick="location.href='index.html'">
+            <div class="logo-text">Coffee Chapters</div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="about.html" class="active">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="cart.html" class="cart-link">🛒(<span id="cart-count">0</span>)</a></li>
+        </ul>
+        <div class="nav">
+            <button onclick="location.href='signin.html'" class="btn-signin">Sign in</button>
+            <button onclick="location.href='signup.html'" class="btn-signup">Sign Up</button>
+        </div>
+    </nav>
+</header>
+
+<div class="hamburger" id="hamburger">&#9776;</div>
+<div id="side-menu"><ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="cart.html" class="cart-link">🛒(<span id="cart-count-side">0</span>)</a></li>
+    <li><button onclick="location.href='signin.html'" class="sign-in-btn">Sign in</button></li>
+    <li><button onclick="location.href='signup.html'" class="sign-up-btn">Sign Up</button></li>
+</ul></div>
+<script>
+    document.getElementById('hamburger').addEventListener('click', () => document.getElementById('side-menu').classList.toggle('open'));
+    window.addEventListener('click', e => {
+        const sm = document.getElementById('side-menu');
+        if (sm && !sm.contains(e.target) && !document.getElementById('hamburger').contains(e.target))
+            sm.classList.remove('open');
+    });
+</script>
+
+<!-- ── Hero ── -->
+<section class="about-hero">
+    <div class="about-hero-content">
+        <span class="script">Our Story</span>
+        <h1>Where Every Cup Begins a New Chapter</h1>
+        <p>Coffee Chapters was born from a heartfelt vision — to craft a sanctuary where anyone could stop, relax, and feel at home. A place where coffee and community come together.</p>
+    </div>
+</section>
+
+<div class="about-body">
+
+    <!-- ── Story ── -->
+    <div class="about-section">
+        <div class="story-grid">
+            <div>
+                <p class="section-label">How It Started</p>
+                <h2 class="section-heading">A Sanctuary Built on Passion</h2>
+                <p class="section-body">
+                    What began as a simple dream — a quiet corner where people could enjoy a great cup of coffee and lose themselves in a good book — grew into something much more. Coffee Chapters opened its doors with one goal: to create a space that feels like home for every guest who walks in.
+                </p>
+                <p class="section-body" style="margin-top: 16px;">
+                    We believe that every cup tells a story. From our carefully crafted iced lattes to our seasonal Filipino-inspired flavors, each drink is made with intention — and a whole lot of love.
+                </p>
+            </div>
+            <div class="story-img"></div>
+        </div>
+    </div>
+
+    <!-- ── Values ── -->
+    <div class="values-section">
+        <div class="values-inner">
+            <p class="section-label">What We Stand For</p>
+            <h2 class="section-heading">Our Values</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="icon"><i class="fas fa-heart"></i></div>
+                    <h4>Community First</h4>
+                    <p>Every cup and shared book creates ripples of change, empowering individuals and communities through meaningful interaction.</p>
+                </div>
+                <div class="value-card">
+                    <div class="icon"><i class="fas fa-leaf"></i></div>
+                    <h4>Quality Always</h4>
+                    <p>We source quality ingredients and craft every drink with care — because you deserve more than just a cup of coffee.</p>
+                </div>
+                <div class="value-card">
+                    <div class="icon"><i class="fas fa-book-open"></i></div>
+                    <h4>Stories Matter</h4>
+                    <p>We celebrate stories — in books, in people, and in the conversations that happen over a warm mug in our cafe.</p>
+                </div>
+                <div class="value-card">
+                    <div class="icon"><i class="fas fa-home"></i></div>
+                    <h4>A Place to Belong</h4>
+                    <p>Whether you're studying, catching up with friends, or just need a quiet escape, Coffee Chapters is always your home away from home.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── Stats ── -->
+    <div class="stats-strip">
+        <div class="stats-inner">
+            <div class="stat-item">
+                <div class="num">500+</div>
+                <div class="lbl">Happy Customers</div>
+            </div>
+            <div class="stat-item">
+                <div class="num">30+</div>
+                <div class="lbl">Menu Items</div>
+            </div>
+            <div class="stat-item">
+                <div class="num">8</div>
+                <div class="lbl">Categories</div>
+            </div>
+            <div class="stat-item">
+                <div class="num">2025</div>
+                <div class="lbl">Est.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── Team ── -->
+    <div class="about-section">
+        <p class="section-label">The People Behind It</p>
+        <h2 class="section-heading">Meet the Team</h2>
+        <p class="section-body">The heart of Coffee Chapters is its people — a passionate crew dedicated to making sure every visit is memorable.</p>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-avatar"><i class="fas fa-user"></i></div>
+                <div class="info">
+                    <h4>Team Member Name</h4>
+                    <span>Founder & Owner</span>
+                </div>
+            </div>
+            <div class="team-card">
+                <div class="team-avatar"><i class="fas fa-user"></i></div>
+                <div class="info">
+                    <h4>Team Member Name</h4>
+                    <span>Head Barista</span>
+                </div>
+            </div>
+            <div class="team-card">
+                <div class="team-avatar"><i class="fas fa-user"></i></div>
+                <div class="info">
+                    <h4>Team Member Name</h4>
+                    <span>Kitchen Lead</span>
+                </div>
+            </div>
+            <div class="team-card">
+                <div class="team-avatar"><i class="fas fa-user"></i></div>
+                <div class="info">
+                    <h4>Team Member Name</h4>
+                    <span>Service Crew</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ── CTA ── -->
+<section class="about-cta">
+    <div class="about-cta-inner">
+        <h2>Ready to Start Your Chapter?</h2>
+        <p>Browse our full menu and order your favorite drinks and meals — delivered right to your door.</p>
+        <a href="menu.html" class="btn-cta">View Our Menu</a>
+    </div>
+</section>
+
+<!-- ── Footer ── -->
+<footer class="footer-socials">
+    <div class="footer-container">
+        <div class="footer-column about">
+            <img src="IMAGES/cc-logo.png" style="width:100px" alt="logo">
+            <h3>Coffee Chapters</h3>
+            <h4>Where every cup tells a story and every book opens a new chapter of discovery.</h4>
+            <ul class="social-links">
+                <li><a href="https://facebook.com/coffeechapters" target="_blank"><i class="fab fa-facebook-f"></i> Coffee Chapters</a></li>
+                <li><a href="https://instagram.com/coffeechapters_" target="_blank"><i class="fab fa-instagram"></i> @coffeechapters_</a></li>
+            </ul>
+        </div>
+        <div class="footer-column"><h3>Quick Links</h3><ul>
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="menu.html"><i class="fas fa-concierge-bell"></i> Menu</a></li>
+            <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+        </ul></div>
+        <div class="footer-column"><h3>Contact us</h3>
+            <p><a href="mailto:CoffeeChapters2025@gmail.com"><i class="fas fa-envelope"></i> CoffeeChapters2025@gmail.com</a></p>
+            <p><a href="tel:09562343143"><i class="fas fa-phone"></i> 09562343143</a></p>
+        </div>
+    </div>
+    <div class="footer-bottom">© COPYRIGHT 2025 COFFEE CHAPTERS ALL RIGHTS RESERVED.</div>
+</footer>
+
+<script src="script.js"></script>
+<script src="cc.js"></script>
+</body>
+</html>

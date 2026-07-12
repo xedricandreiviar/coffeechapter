@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Chapters | Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Clicker+Script&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="admin.css">
+    <style>body{visibility:hidden}body.ready{visibility:visible}</style>
+</head>
+<body>
+    <div class="admin-container">
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <img src="IMAGES/cc-logo.png" alt="Logo" class="sidebar-logo">
+                <h2>Coffee Chapters</h2>
+                <p>ADMIN PORTAL</p>
+            </div>
+            <div class="admin-profile-sidebar">
+                <img src="https://ui-avatars.com/api/?background=c49a6c&color=fff&bold=true&rounded=true&size=50&name=Admin" alt="Admin" class="admin-avatar">
+                <div class="admin-info">
+                    <h4>Loading…</h4>
+                    <p>Admin</p>
+                </div>
+            </div>
+            <nav class="sidebar-menu">
+                <div class="menu-item" data-page="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </div>
+                <div class="menu-item" data-page="inventory">
+                    <i class="fas fa-boxes"></i>
+                    <span>Inventory</span>
+                    <span class="menu-badge" id="invLowBadge" style="display:none">0 low</span>
+                </div>
+                <div class="menu-item active" data-page="cashier">
+                    <i class="fas fa-cash-register"></i>
+                    <span>Cashier</span>
+                    <span class="menu-badge" id="pendingOrdersBadge" style="display:none">0</span>
+                </div>
+
+                <div class="menu-item" data-page="reports">
+    <i class="fas fa-file-alt"></i>
+    <span>Sales Report</span>
+</div>
+
+                <div class="menu-item" data-page="messages">
+                    <i class="fas fa-envelope"></i>
+                    <span>Messages</span>
+                    <span class="menu-badge" id="unreadMsgBadge" style="display:none">0</span>
+                </div>
+
+                <div class="menu-item" data-page="menu">
+                    <i class="fas fa-utensils"></i>
+                    <span>Menu</span>
+                </div>
+                <div class="menu-item" data-page="staff">
+                    <i class="fas fa-user-friends"></i>
+                    <span>Staff</span>
+                </div>
+                <div class="menu-item" data-page="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="menu-item" data-page="notifications">
+                    <i class="fas fa-bell"></i>
+                    <span>Notifications</span>
+                    <span class="menu-badge" style="display:none">0</span>
+                </div>
+                <div class="menu-item">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Sign Out</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            <div class="admin-topbar">
+                <div class="topbar-left">
+                    <h1 id="pageTitle">Cashier</h1>
+                    <div class="date-today">
+                        <i class="far fa-calendar-alt"></i>
+                        <span id="currentDate"></span>
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <div class="topbar-search">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Search orders...">
+                    </div>
+                    <div class="topbar-icons">
+                        <div class="icon-badge" data-page="notifications">
+                            <i class="far fa-bell"></i>
+                            <span class="badge" style="display:none">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="pageContent"></div>
+        </main>
+    </div>
+
+    <!-- Chart.js from CDN (reliable, no local file needed) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <script src="cc.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

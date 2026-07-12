@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - Coffee Chapters</title>
+  <link rel="stylesheet" href="signin.css"><link rel="stylesheet" href="mobileresponsiveness.css">
+  <link href="https://fonts.googleapis.com/css2?family=Clicker+Script&family=Playfair+Display:wght@400;500;600&family=Sanchez&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    .err{color:#e74c3c;font-size:.87rem;margin-top:8px;display:none}
+    .suc{color:#27ae60;font-size:.87rem;margin-top:8px;display:none}
+    .btn-submit:disabled{opacity:.6;cursor:not-allowed}
+
+    /* ── Password strength box ── */
+    #pw-strength-box {
+      margin-top: 8px;
+      padding: 10px 13px;
+      background: #f9f6f2;
+      border-radius: 8px;
+      border: 1px solid #e8e0d6;
+      display: none;
+      font-size: .82rem;
+    }
+    .pw-bar-wrap {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+    .pw-bar {
+      flex: 1;
+      height: 5px;
+      border-radius: 3px;
+      background: #e0d6cc;
+      transition: background .25s;
+    }
+    .pw-bar.weak   { background: #e74c3c; }
+    .pw-bar.fair   { background: #f39c12; }
+    .pw-bar.strong { background: #27ae60; }
+
+    .pw-label {
+      font-size: .78rem;
+      font-weight: 700;
+      margin-bottom: 7px;
+      letter-spacing: .03em;
+    }
+    .pw-label.weak   { color: #e74c3c; }
+    .pw-label.fair   { color: #f39c12; }
+    .pw-label.strong { color: #27ae60; }
+
+    .pw-rules { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 3px; }
+    .pw-rules li { display: flex; align-items: center; gap: 6px; color: #aaa; transition: color .2s; }
+    .pw-rules li.pass { color: #27ae60; }
+    .pw-rules li.fail { color: #e74c3c; }
+    .pw-rules li::before { content: '✕'; font-size: .75rem; font-weight: 700; color: #ccc; transition: color .2s; }
+    .pw-rules li.pass::before { content: '✓'; color: #27ae60; }
+    .pw-rules li.fail::before { content: '✕'; color: #e74c3c; }
+  </style>
+</head>
+<body class="sign-in">
+<nav class="navbar">
+  <div class="logo-container"><img src="IMAGES/cc-logo.png" alt="Logo" class="logo-img" onclick="location.href='index.html'"><span class="logo-text">Coffee Chapters</span></div>
+  <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="menu.html">Menu</a></li></ul>
+  <div class="nav"><button onclick="location.href='signin.html'" class="btn-signin">Sign in</button><button onclick="location.href='signup.html'" class="btn-signup">Sign Up</button></div>
+</nav>
+<div class="hamburger" id="hamburger">&#9776;</div>
+<div id="side-menu"><ul>
+  <li><a href="index.html">Home</a></li><li><a href="menu.html">Menu</a></li>
+  <li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact</a></li>
+  <li><button onclick="location.href='signin.html'" class="sign-in-btn">Sign in</button></li>
+  <li><button onclick="location.href='signup.html'" class="sign-up-btn">Sign Up</button></li>
+</ul></div>
+
+<section class="login-section" style="background-image:url('IMAGES/signinbg.jpeg')">
+  <div class="login-form">
+    <div class="tabs">
+      <button class="tab" onclick="location.href='signin.html'">Sign In</button>
+      <button class="tab active" onclick="location.href='signup.html'">Sign Up</button>
+    </div>
+    <form id="signupForm">
+      <label>First Name</label><input type="text" id="first_name" placeholder="First name" required>
+      <label>Last Name</label><input type="text" id="last_name" placeholder="Last name" required>
+      <label>Email</label><input type="email" id="email" placeholder="Enter your email" required>
+      <label>Phone (optional)</label><input type="tel" id="phone" placeholder="09171234567">
+      <label>Permanent Address</label><input type="text" id="address" placeholder="House no., street, barangay, city, province" required>
+
+      <label>Password</label>
+      <div class="password-container">
+        <input type="password" id="password" placeholder="At least 8 characters" required autocomplete="new-password">
+        <button type="button" class="toggle-pass" id="togglePass">👁️</button>
+      </div>
+
+      <!-- ── Password strength indicator ── -->
+      <div id="pw-strength-box">
+        <div class="pw-bar-wrap">
+          <div class="pw-bar" id="bar1"></div>
+          <div class="pw-bar" id="bar2"></div>
+          <div class="pw-bar" id="bar3"></div>
+        </div>
+        <div class="pw-label" id="pw-label">Too weak</div>
+        <ul class="pw-rules">
+          <li id="rule-length">At least 8 characters</li>
+          <li id="rule-upper">1 uppercase letter (A–Z)</li>
+          <li id="rule-lower">1 lowercase letter (a–z)</li>
+          <li id="rule-number">1 number (0–9)</li>
+          <li id="rule-symbol">1 special character (!@#$%^&*)</li>
+        </ul>
+      </div>
+
+      <label>Confirm Password</label>
+      <div class="password-container">
+        <input type="password" id="confirm_password" placeholder="Repeat password" required autocomplete="new-password">
+      </div>
+
+      <p class="err" id="errMsg"></p>
+      <p class="suc" id="sucMsg"></p>
+      <button type="submit" class="btn-submit" id="submitBtn">Create Account</button>
+    </form>
+  </div>
+
+  <div class="carousel">
+    <img src="IMAGES/Property 1=carousel img 1.jpg" class="carousel-slide active" alt="">
+    <img src="IMAGES/Property 1=carousel img 2.jpg" class="carousel-slide" alt="">
+    <img src="IMAGES/Property 1=carousel img 3.jpg" class="carousel-slide" alt="">
+    <div class="dots"><span class="dot active"></span><span class="dot"></span><span class="dot"></span></div>
+  </div>
+</section>
+
+<footer class="footer-socials">
+  <div class="footer-bottom">© COPYRIGHT 2025 COFFEE CHAPTERS ALL RIGHTS RESERVED.</div>
+</footer>
+
+<script src="script.js"></script>
+<script src="cc.js"></script>
+<script>
+  // ── Hamburger menu ────────────────────────────────────────
+  document.getElementById('hamburger').addEventListener('click', () => document.getElementById('side-menu').classList.toggle('open'));
+  window.addEventListener('click', e => {
+    const sm = document.getElementById('side-menu');
+    const hb = document.getElementById('hamburger');
+    if (!sm.contains(e.target) && !hb.contains(e.target)) sm.classList.remove('open');
+  });
+  // ── Toggle password visibility ────────────────────────────
+  document.getElementById('togglePass').addEventListener('click', () => {
+    const i = document.getElementById('password');
+    i.type = i.type === 'password' ? 'text' : 'password';
+  });
+
+  // ── Password rules ────────────────────────────────────────
+  const rules = [
+    { id: 'rule-length', test: p => p.length >= 8 },
+    { id: 'rule-upper',  test: p => /[A-Z]/.test(p) },
+    { id: 'rule-lower',  test: p => /[a-z]/.test(p) },
+    { id: 'rule-number', test: p => /[0-9]/.test(p) },
+    { id: 'rule-symbol', test: p => /[\W_]/.test(p) },
+  ];
+
+  function validatePassword(pass) {
+    if (pass.length < 8)     return 'Password must be at least 8 characters.';
+    if (!/[A-Z]/.test(pass)) return 'Password must contain at least 1 uppercase letter.';
+    if (!/[a-z]/.test(pass)) return 'Password must contain at least 1 lowercase letter.';
+    if (!/[0-9]/.test(pass)) return 'Password must contain at least 1 number.';
+    if (!/[\W_]/.test(pass)) return 'Password must contain at least 1 special character (!@#$%^&*).';
+    return null;
+  }
+
+  // ── Live strength indicator ───────────────────────────────
+  document.getElementById('password').addEventListener('input', function () {
+    const pass  = this.value;
+    const box   = document.getElementById('pw-strength-box');
+    const label = document.getElementById('pw-label');
+    const bars  = [document.getElementById('bar1'), document.getElementById('bar2'), document.getElementById('bar3')];
+
+    if (!pass) { box.style.display = 'none'; return; }
+    box.style.display = 'block';
+
+    // Check each rule
+    let passed = 0;
+    rules.forEach(r => {
+      const el = document.getElementById(r.id);
+      const ok = r.test(pass);
+      el.className = pass.length > 0 ? (ok ? 'pass' : 'fail') : '';
+      if (ok) passed++;
+    });
+
+    // Strength level: weak (1-2), fair (3-4), strong (5)
+    bars.forEach(b => b.className = 'pw-bar');
+
+    if (passed <= 2) {
+      bars[0].classList.add('weak');
+      label.textContent = 'Weak'; label.className = 'pw-label weak';
+    } else if (passed <= 4) {
+      bars[0].classList.add('fair'); bars[1].classList.add('fair');
+      label.textContent = 'Almost there'; label.className = 'pw-label fair';
+    } else {
+      bars.forEach(b => b.classList.add('strong'));
+      label.textContent = 'Strong ✓'; label.className = 'pw-label strong';
+    }
+  });
+
+  // ── Signup form submit ────────────────────────────────────
+  document.getElementById('signupForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const err = document.getElementById('errMsg');
+    const suc = document.getElementById('sucMsg');
+    const btn = document.getElementById('submitBtn');
+    err.style.display = suc.style.display = 'none';
+
+    const pass = document.getElementById('password').value;
+
+    // Frontend password validation
+    const passError = validatePassword(pass);
+    if (passError) {
+      err.textContent = passError; err.style.display = 'block'; return;
+    }
+
+    // Confirm password check
+    if (pass !== document.getElementById('confirm_password').value) {
+      err.textContent = 'Passwords do not match.'; err.style.display = 'block'; return;
+    }
+
+    btn.disabled = true; btn.textContent = 'Creating…';
+
+    try {
+      const res = await fetch(`${API}/auth.php?action=register`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          first_name: document.getElementById('first_name').value.trim(),
+          last_name:  document.getElementById('last_name').value.trim(),
+          email:      document.getElementById('email').value.trim(),
+          phone:      document.getElementById('phone').value.trim(),
+          address:    document.getElementById('address').value.trim(),
+          password:   pass
+        })
+      });
+      const data = await res.json();
+
+      if (data.success) {
+        // Save the permanent address to address book if token returned
+        if (data.token) {
+          setToken(data.token);
+          const addressText = document.getElementById('address').value.trim();
+          if (addressText) {
+            try {
+              await fetch(`${API}/address.php?action=add`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + data.token },
+                body: JSON.stringify({ address_text: addressText, label: 'Home', is_default: 1 })
+              });
+            } catch (e) { console.error('Could not save address book entry', e); }
+          }
+          suc.textContent = 'Account created! Redirecting…'; suc.style.display = 'block';
+          setTimeout(() => location.href = 'profile.html', 1000);
+        } else {
+          // Email verification flow — no token yet
+          suc.textContent = '✓ Account created! Please check your email to verify your account before signing in.';
+          suc.style.display = 'block';
+          document.getElementById('signupForm').reset();
+          document.getElementById('pw-strength-box').style.display = 'none';
+        }
+      } else {
+        err.textContent = data.message || 'Registration failed.';
+        err.style.display = 'block';
+      }
+    } catch {
+      err.textContent = 'Network error. Is XAMPP running?';
+      err.style.display = 'block';
+    } finally {
+      btn.disabled = false; btn.textContent = 'Create Account';
+    }
+  });
+</script>
+</body>
+</html>

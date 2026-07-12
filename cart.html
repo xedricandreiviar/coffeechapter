@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Cart — Coffee Chapters</title>
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="signin.css"><link rel="stylesheet" href="mobileresponsiveness.css">
+  <link href="https://fonts.googleapis.com/css2?family=Clicker+Script&family=Playfair+Display:wght@400;500;600&family=Sanchez&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    .success-banner{background:#d1e7dd;border:1px solid #a3cfbb;color:#0a3622;border-radius:10px;padding:16px 22px;margin-bottom:18px;display:none;font-weight:600}
+    .btn-confirm:disabled,.btn-submit-payment:disabled{opacity:.65;cursor:not-allowed}
+    .checkbox-label { display: flex; align-items: center; gap: 8px; font-weight: normal; }
+    .checkbox-label input[type="checkbox"] { width: auto; margin: 0; }
+    .order-summary { background: #f8f9fa; padding: 15px; border-radius: 8px; margin: 15px 0; }
+    .summary-row { color:black;display: flex; justify-content: space-between; margin: 5px 0; }
+    .total-row { border-top: 1px solid #dee2e6; padding-top: 10px; font-size: 18px; color: #c49a6c; }
+    .delivery-area-note{font-size:.85rem;color:#6c757d;margin:0 0 12px}
+    .delivery-area-note.outside{color:#b45309;font-weight:600}
+    .address-radio-group label { display: block; margin-bottom: 10px; padding: 8px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; }
+    .address-radio-group input { margin-right: 8px; }
+    .discount-section { margin: 15px 0; border: 1px solid #dee2e6; border-radius: 8px; overflow: hidden; }
+    .discount-toggle { width: 100%; background: #f8f9fa; border: none; padding: 12px 16px; text-align: left; cursor: pointer; font-size: 0.95rem; font-weight: 600; color: #333; display: flex; justify-content: space-between; align-items: center; }
+    .discount-toggle:hover { background: #e9ecef; }
+    .discount-toggle .arrow { transition: transform 0.2s; }
+    .discount-toggle.open .arrow { transform: rotate(180deg); }
+    .discount-body { display: none; padding: 16px; background: #fff; }
+    .discount-body.open { display: block; }
+    .discount-type-group { display: flex; gap: 10px; margin-bottom: 14px; }
+    .discount-type-btn { flex: 1; padding: 10px; border: 2px solid #dee2e6; border-radius: 8px; background: #fff; cursor: pointer; font-size: 0.9rem; font-weight: 600; color: #555; transition: all 0.2s; text-align: center; }
+    .discount-type-btn:hover { border-color: #c49a6c; color: #c49a6c; }
+    .discount-type-btn.selected { border-color: #c49a6c; background: #fdf5ec; color: #c49a6c; }
+    .discount-id-field { margin-bottom: 12px; }
+    .discount-id-field label { font-size: 0.85rem; font-weight: 600; color: #555; margin-bottom: 4px; display: block; }
+    .discount-id-field input[type="text"] { width: 100%; }
+    .discount-upload-wrap { border: 2px dashed #dee2e6; border-radius: 8px; padding: 16px; text-align: center; cursor: pointer; transition: border-color 0.2s; background: #fafafa; }
+    .discount-upload-wrap:hover { border-color: #c49a6c; }
+    .discount-upload-wrap i { font-size: 1.8rem; color: #aaa; margin-bottom: 6px; }
+    .discount-upload-wrap p { font-size: 0.82rem; color: #888; margin: 0; }
+    .discount-upload-wrap.has-file { border-color: #28a745; background: #f0fff4; }
+    .discount-upload-wrap.has-file i { color: #28a745; }
+    .discount-preview { max-width: 100%; max-height: 140px; border-radius: 6px; margin-top: 10px; display: none; }
+    .discount-disclaimer { background: #fff8e1; border-left: 4px solid #f0ad4e; border-radius: 4px; padding: 10px 12px; font-size: 0.8rem; color: #856404; margin-top: 12px; line-height: 1.4; }
+    .discount-disclaimer i { margin-right: 5px; }
+    .discount-apply-btn { width: 100%; margin-top: 12px; padding: 10px; background: #c49a6c; color: #fff; border: none; border-radius: 8px; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: background 0.2s; }
+    .discount-apply-btn:hover { background: #a87d50; }
+    .discount-applied-badge { display: inline-flex; align-items: center; gap: 6px; background: #d1e7dd; color: #0a3622; border-radius: 6px; padding: 6px 12px; font-size: 0.85rem; font-weight: 600; margin-top: 8px; }
+    .discount-applied-badge button { background: none; border: none; color: #0a3622; cursor: pointer; font-size: 1rem; padding: 0 0 0 6px; line-height: 1; }
+    .discount-rate-note { font-size: 0.78rem; color: #888; margin-top: 4px; }
+  </style>
+</head>
+<body>
+<header><nav class="navbar">
+  <div class="logo-container"><img src="IMAGES/cc-logo.png" class="logo-img" onclick="location.href='index.html'"><div class="logo-text">Coffee Chapters</div></div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li><li><a href="menu.html">Menu</a></li>
+    <li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact</a></li>
+    <li><a href="cart.html" class="cart-link">🛒(<span id="cart-count">0</span>)</a></li>
+  </ul>
+  <div class="nav">
+    <button onclick="location.href='signin.html'" class="btn-signin">Sign In</button>
+    <button onclick="location.href='signup.html'" class="btn-signup">Sign Up</button>
+  </div>
+</nav></header>
+<div class="hamburger" id="hamburger">&#9776;</div>
+<div id="side-menu"><ul>
+  <li><a href="index.html">Home</a></li><li><a href="menu.html">Menu</a></li>
+  <li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact</a></li>
+  <li><button onclick="location.href='signin.html'" class="sign-in-btn">Sign in</button></li>
+  <li><button onclick="location.href='signup.html'" class="sign-up-btn">Sign Up</button></li>
+</ul></div>
+<br><br>
+<section class="cart-section modern-dark">
+  <h1 class="cart-title">Your Cart</h1>
+  <div class="success-banner" id="successBanner"></div>
+  <div class="cart-layout">
+    <div class="receipt-container">
+      <div class="receipt-header"><h2>ORDER RECEIPT</h2><p>Coffee Chapters</p><p class="receipt-date" id="receipt-date"></p></div>
+      <div id="cart" class="receipt-body"><p>Your cart is empty.</p></div>
+    </div>
+    <div class="checkout-wrapper">
+      <h2>Checkout Details</h2>
+      <div class="modern-form">
+        <div class="form-group"><label>Full Name</label><input type="text" id="name" placeholder="Enter your full name"></div>
+
+        <!-- Address selection block -->
+        <div class="form-group">
+          <label>Delivery Address</label>
+          <div id="savedAddressesContainer">
+            <div class="spin">Loading your addresses...</div>
+          </div>
+          <div id="newAddressOption" style="margin-top: 12px;">
+            <label class="checkbox-label">
+              <input type="checkbox" id="useNewAddressCheckbox"> Use a different address
+            </label>
+            <div id="newAddressFields" style="display: none; margin-top: 10px;">
+              <textarea id="newAddressText" rows="2" placeholder="Enter new address..."></textarea>
+              <label class="checkbox-label" style="margin-top: 6px;">
+                <input type="checkbox" id="saveNewAddress"> Save this address to my profile
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div id="delivery-area-note" class="delivery-area-note">Delivery area: Metro Manila / NCR</div>
+        <div class="form-group"><label>Special Instructions (optional)</label><textarea id="notes" rows="2" placeholder="Any requests?"></textarea></div>
+
+        <!-- ── Order Summary — SINGLE clean block ── -->
+        <div class="order-summary">
+
+          <!-- Discount Application Section -->
+          <div class="discount-section">
+            <button class="discount-toggle" id="discountToggle" onclick="toggleDiscountSection()">
+              <span><i class="fas fa-tag"></i> &nbsp;Apply Discount (Senior / PWD)</span>
+              <span class="arrow">&#9660;</span>
+            </button>
+            <div class="discount-body" id="discountBody">
+              <div id="discountFormArea">
+                <p style="font-size:0.85rem;color:#555;margin:0 0 12px">Select your discount type:</p>
+                <div class="discount-type-group">
+                  <button class="discount-type-btn" id="btn-sc" onclick="selectDiscountType('sc')">
+                    <i class="fas fa-user-friends"></i><br>Senior Citizen<br>
+                    <span style="font-size:0.75rem;font-weight:400">(20% off + VAT exempt)</span>
+                  </button>
+                  <button class="discount-type-btn" id="btn-pwd" onclick="selectDiscountType('pwd')">
+                    <i class="fas fa-wheelchair"></i><br>PWD<br>
+                    <span style="font-size:0.75rem;font-weight:400">(20% off + VAT exempt)</span>
+                  </button>
+                </div>
+                <div id="discountFields" style="display:none">
+                  <div class="discount-id-field">
+                    <label id="discountIdLabel">ID Number</label>
+                    <input type="text" id="discountIdNumber" placeholder="Enter your ID number" maxlength="16" inputmode="numeric" oninput="this.value=this.value.replace(/\D/g,'').slice(0,16)">
+                  </div>
+                  <div class="discount-id-field">
+                    <label>Upload ID Photo</label>
+                    <div class="discount-upload-wrap" id="uploadWrap" onclick="document.getElementById('discountIdPhoto').click()">
+                      <i class="fas fa-id-card" id="uploadIcon"></i>
+                      <p id="uploadText">Click to upload a photo of your ID</p>
+                      <img id="discountPreview" class="discount-preview" alt="ID Preview">
+                    </div>
+                    <input type="file" id="discountIdPhoto" accept="image/*" style="display:none" onchange="handleIdPhotoUpload(event)">
+                  </div>
+                  <div class="discount-disclaimer">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <strong>Disclaimer:</strong> This discount is subject to verification by our staff upon delivery or pickup.
+                    The discount will be confirmed once your ID is validated. Providing false information may result in order cancellation.
+                  </div>
+                  <button class="discount-apply-btn" onclick="applyDiscount()">Apply Discount</button>
+                </div>
+                <div id="discountApplied" style="display:none">
+                  <div class="discount-applied-badge">
+                    <i class="fas fa-check-circle"></i>
+                    <span id="discountAppliedLabel">Discount applied</span>
+                    <button onclick="removeDiscount()" title="Remove discount">&#x2715;</button>
+                  </div>
+                  <p class="discount-rate-note" id="discountRateNote"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── Summary rows — only ONE set ── -->
+          <div class="summary-row">
+            <span>Subtotal <small style="color:#888">(VAT ex.)</small>:</span>
+            <span id="subtotal">₱0.00</span>
+          </div>
+          <div class="summary-row">
+            <span>VAT (12%):</span>
+            <span id="tax-amount">₱0.00</span>
+          </div>
+          <div class="summary-row">
+            <span>Delivery Fee:</span>
+            <span id="delivery-fee">₱0.00</span>
+          </div>
+          <div class="summary-row">
+            <span>Discount:</span>
+            <span id="discount-amount">₱0.00</span>
+          </div>
+          <div class="summary-row total-row">
+            <span><strong>Total:</strong></span>
+            <span id="final-total"><strong>₱0.00</strong></span>
+          </div>
+
+        </div><!-- end .order-summary -->
+
+        <p style="font-size:0.8rem;color:#888;margin-top:-8px;margin-bottom:10px;">
+          <i class="fas fa-info-circle"></i>
+          Senior/PWD discount? Please inform our staff at pickup/delivery —
+          VAT exemption will be applied and reflected in your final receipt.
+        </p>
+        <button class="btn-confirm" id="confirmBtn" onclick="confirmOrder()">Confirm Order</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GCash Modal -->
+<div id="gcash-modal" class="modal">
+  <div class="modal-content">
+    <span class="close-modal" onclick="closeModal()">&times;</span>
+    <h2>GCash Payment</h2>
+    <p>Please scan the QR code to pay via GCash.</p>
+    <div class="qr-placeholder"><i class="fas fa-qrcode"></i><p>GCash QR Code</p><p>0912 345 6789</p></div>
+    <h3 class="amount-to-pay" id="modal-amount-to-pay"></h3>
+    <div class="form-group mt-15">
+      <label>GCash Reference Number</label>
+      <input type="text" id="reference-number" placeholder="Enter 13-digit Ref No." maxlength="13" inputmode="numeric" oninput="this.value=this.value.replace(/\D/g,'').slice(0,13)">
+    </div>
+    <div class="form-group mt-15 file-upload-group"><label>Upload Screenshot of Payment</label><input type="file" id="payment-proof" accept="image/*"></div>
+    <button class="btn-submit-payment" id="submitPayBtn" onclick="submitPayment()">Submit Payment</button>
+  </div>
+</div>
+
+<footer class="footer-socials">
+  <div class="footer-container">
+    <div class="footer-column about"><img src="IMAGES/cc-logo.png" style="width:100px" alt="logo"><h3>Coffee Chapters</h3></div>
+    <div class="footer-column"><h3>Quick Links</h3><ul><li><a href="index.html">Home</a></li><li><a href="menu.html">Menu</a></li></ul></div>
+    <div class="footer-column"><h3>Contact us</h3><p><a href="mailto:CoffeeChapters2025@gmail.com"><i class="fas fa-envelope"></i> CoffeeChapters2025@gmail.com</a></p></div>
+  </div>
+  <div class="footer-bottom">© COPYRIGHT 2025 COFFEE CHAPTERS ALL RIGHTS RESERVED.</div>
+</footer>
+
+<!-- ── Web Receipt Modal ── -->
+<div id="receipt-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;overflow-y:auto;padding:30px 16px">
+  <div style="max-width:520px;margin:0 auto;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,.2)">
+    <div style="background:#2f3133;padding:28px;text-align:center">
+      <h2 style="margin:0;color:#fff;font-size:22px;font-weight:400;letter-spacing:1px">Coffee Chapters</h2>
+      <p style="margin:6px 0 0;color:#c49a6c;font-size:12px;letter-spacing:2px;text-transform:uppercase">Order Confirmed!</p>
+    </div>
+    <div style="padding:28px 32px" id="receipt-modal-body"></div>
+    <div style="padding:16px 32px 28px;text-align:center;display:flex;gap:12px;justify-content:center">
+      <button onclick="window.print()" style="padding:10px 24px;background:#f5f0eb;border:none;border-radius:8px;font-size:14px;cursor:pointer;font-weight:600">🖨 Print</button>
+      <button onclick="document.getElementById('receipt-modal').style.display='none';location.href='profile.html'" style="padding:10px 24px;background:#c49a6c;color:#fff;border:none;border-radius:8px;font-size:14px;cursor:pointer;font-weight:600">View My Orders →</button>
+    </div>
+  </div>
+</div>
+<script src="script.js"></script><script src="cc.js"></script>
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const sideMenu = document.getElementById('side-menu');
+  hamburger.addEventListener('click', () => {
+    sideMenu.classList.toggle('open');
+  });
+  window.addEventListener('click', (e) => {
+    if (!sideMenu.contains(e.target) && !hamburger.contains(e.target)) {
+      sideMenu.classList.remove('open');
+    }
+  });
+</script>
+<script>
+// Global variables
+let currentTotal = 0;
+let deliveryArea = 'Metro Manila / NCR';
+let deliveryFee = 0;
+let taxRate = 0.12;
+let discountAmount = 0;
+let selectedAddressText = '';
+let savedAddresses = [];
+
+function detectDeliveryArea(address) {
+  const addr = address.toLowerCase();
+  if (addr.includes('outside ncr') || addr.includes('outside metro manila')) {
+    return { area: 'Outside NCR', fee: 50 };
+  }
+  const ncrKeywords = ['metro manila','ncr','manila','quezon city','caloocan','las pinas','las piñas','makati','malabon','mandaluyong','marikina','muntinlupa','navotas','paranaque','parañaque','pasay','pasig','pateros','san juan','taguig','valenzuela'];
+  for (let kw of ncrKeywords) {
+    if (addr.includes(kw)) return { area: 'Metro Manila / NCR', fee: 0 };
+  }
+  return { area: 'Outside NCR', fee: 50 };
+}
+
+// Discount state
+let discountType = '';
+let discountIdNumber = '';
+let discountIdPhotoFile = null;
+let discountApplied = false;
+
+function toggleDiscountSection() {
+  const btn = document.getElementById('discountToggle');
+  const body = document.getElementById('discountBody');
+  btn.classList.toggle('open');
+  body.classList.toggle('open');
+}
+
+function selectDiscountType(type) {
+  discountType = type;
+  document.getElementById('btn-sc').classList.toggle('selected', type === 'sc');
+  document.getElementById('btn-pwd').classList.toggle('selected', type === 'pwd');
+  document.getElementById('discountFields').style.display = 'block';
+  document.getElementById('discountIdLabel').textContent =
+    type === 'sc' ? 'Senior Citizen ID Number' : 'PWD ID Number';
+  document.getElementById('discountIdNumber').placeholder =
+    type === 'sc' ? 'Enter Senior Citizen ID number' : 'Enter PWD ID number';
+}
+
+function handleIdPhotoUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  discountIdPhotoFile = file;
+  const wrap = document.getElementById('uploadWrap');
+  const preview = document.getElementById('discountPreview');
+  const icon = document.getElementById('uploadIcon');
+  const text = document.getElementById('uploadText');
+  wrap.classList.add('has-file');
+  icon.className = 'fas fa-check-circle';
+  text.textContent = file.name;
+  const reader = new FileReader();
+  reader.onload = e => { preview.src = e.target.result; preview.style.display = 'block'; };
+  reader.readAsDataURL(file);
+}
+
+function applyDiscount() {
+  if (!discountType) { alert('Please select a discount type (Senior Citizen or PWD).'); return; }
+  const idNum = document.getElementById('discountIdNumber').value.trim();
+  if (!idNum) { alert('Please enter your ID number.'); return; }
+  if (!discountIdPhotoFile) { alert('Please upload a photo of your ID.'); return; }
+  discountIdNumber = idNum;
+  discountApplied = true;
+  const label = discountType === 'sc' ? 'Senior Citizen' : 'PWD';
+  document.getElementById('discountFormArea').querySelector('.discount-type-group').style.display = 'none';
+  document.getElementById('discountFields').style.display = 'none';
+  document.getElementById('discountApplied').style.display = 'block';
+  document.getElementById('discountAppliedLabel').textContent = `${label} discount applied (pending verification)`;
+  document.getElementById('discountRateNote').textContent = '20% discount + VAT exemption applied. Subject to staff verification.';
+  calculateOrderTotal();
+}
+
+function removeDiscount() {
+  discountType = '';
+  discountIdNumber = '';
+  discountIdPhotoFile = null;
+  discountApplied = false;
+  discountAmount = 0;
+  document.getElementById('btn-sc').classList.remove('selected');
+  document.getElementById('btn-pwd').classList.remove('selected');
+  document.getElementById('discountFields').style.display = 'none';
+  document.getElementById('discountApplied').style.display = 'none';
+  document.getElementById('discountIdNumber').value = '';
+  document.getElementById('discountIdPhoto').value = '';
+  document.getElementById('discountPreview').style.display = 'none';
+  document.getElementById('uploadWrap').classList.remove('has-file');
+  document.getElementById('uploadIcon').className = 'fas fa-id-card';
+  document.getElementById('uploadText').textContent = 'Click to upload a photo of your ID';
+  document.getElementById('discountFormArea').querySelector('.discount-type-group').style.display = 'flex';
+  calculateOrderTotal();
+}
+
+function calculateOrderTotal() {
+  const vatInclusiveTotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+  let basePrice, vatAmount, discountAmt;
+
+  if (discountApplied) {
+    basePrice   = vatInclusiveTotal / 1.12;
+    vatAmount   = 0;
+    discountAmt = basePrice * 0.20;
+  } else {
+    basePrice   = vatInclusiveTotal / 1.12;
+    vatAmount   = vatInclusiveTotal - basePrice;
+    discountAmt = 0;
+  }
+
+  discountAmount = discountAmt;
+  const total = basePrice + vatAmount + deliveryFee - discountAmt;
+
+  document.getElementById('subtotal').textContent      = `₱${basePrice.toFixed(2)}`;
+  document.getElementById('tax-amount').textContent    = discountApplied ? `₱0.00 (exempted)` : `₱${vatAmount.toFixed(2)}`;
+  document.getElementById('delivery-fee').textContent  = `₱${deliveryFee.toFixed(2)}`;
+  document.getElementById('discount-amount').textContent = discountAmt > 0 ? `-₱${discountAmt.toFixed(2)}` : `₱0.00`;
+  document.getElementById('final-total').innerHTML     = `<strong>₱${total.toFixed(2)}</strong>`;
+  return total;
+}
+
+function updateDeliveryInfo() {
+  const address = getFinalDeliveryAddress();
+  if (address.trim()) {
+    const areaInfo = detectDeliveryArea(address);
+    deliveryArea = areaInfo.area;
+    deliveryFee  = areaInfo.fee;
+  } else {
+    deliveryArea = 'Metro Manila / NCR';
+    deliveryFee  = 0;
+  }
+  const note = document.getElementById('delivery-area-note');
+  if (note) {
+    note.textContent = deliveryArea === 'Outside NCR'
+      ? 'Delivery area: Outside NCR — additional delivery fee applies.'
+      : 'Delivery area: Metro Manila / NCR';
+    note.classList.toggle('outside', deliveryArea === 'Outside NCR');
+  }
+  calculateOrderTotal();
+}
+
+function getFinalDeliveryAddress() {
+  const useNew = document.getElementById('useNewAddressCheckbox');
+  if (useNew && useNew.checked) {
+    const newAddr = document.getElementById('newAddressText');
+    return newAddr ? newAddr.value.trim() : '';
+  } else {
+    const checkedRadio = document.querySelector('input[name="savedAddress"]:checked');
+    if (checkedRadio) return checkedRadio.value;
+    const guestField = document.getElementById('guestAddress');
+    if (guestField) return guestField.value.trim();
+    return '';
+  }
+}
+
+function escapeHtml(str) {
+  if (!str) return '';
+  return str.replace(/[&<>]/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;' }[m]));
+}
+
+async function loadSavedAddresses() {
+  const container = document.getElementById('savedAddressesContainer');
+  if (!container) return;
+  if (!getToken()) {
+    container.innerHTML = '<p>Sign in to use saved addresses.</p><textarea id="guestAddress" rows="2" placeholder="Enter your address"></textarea>';
+    selectedAddressText = '';
+    updateDeliveryInfo();
+    return;
+  }
+  try {
+    const res  = await apiFetch(`${API}/address.php?action=list`);
+    const data = await res.json();
+    if (data.success && data.addresses && data.addresses.length) {
+      savedAddresses = data.addresses;
+      const defaultAddr = savedAddresses.find(a => a.is_default) || savedAddresses[0];
+      selectedAddressText = defaultAddr.address_text;
+      let html = '<div class="address-radio-group">';
+      savedAddresses.forEach(addr => {
+        html += `<label><input type="radio" name="savedAddress" value="${escapeHtml(addr.address_text)}" ${addr.is_default ? 'checked' : ''}><strong>${escapeHtml(addr.label)}</strong><br>${escapeHtml(addr.address_text)}</label>`;
+      });
+      html += '</div>';
+      container.innerHTML = html;
+      document.querySelectorAll('input[name="savedAddress"]').forEach(radio => {
+        radio.addEventListener('change', e => {
+          selectedAddressText = e.target.value;
+          const useNewCheck = document.getElementById('useNewAddressCheckbox');
+          if (useNewCheck) useNewCheck.checked = false;
+          const newFields = document.getElementById('newAddressFields');
+          if (newFields) newFields.style.display = 'none';
+          updateDeliveryInfo();
+        });
+      });
+      updateDeliveryInfo();
+    } else {
+      container.innerHTML = '<p>No saved addresses. You can add one below.</p><textarea id="guestAddress" rows="2" placeholder="Enter your address"></textarea>';
+      selectedAddressText = '';
+      updateDeliveryInfo();
+    }
+  } catch (err) {
+    console.error('Address loading error:', err);
+    container.innerHTML = '<p>Error loading addresses. Please enter manually.</p><textarea id="guestAddress" rows="2" placeholder="Enter your address"></textarea>';
+    selectedAddressText = '';
+    updateDeliveryInfo();
+  }
+}
+
+function initAddressEvents() {
+  const useNewCheck = document.getElementById('useNewAddressCheckbox');
+  if (useNewCheck) {
+    useNewCheck.addEventListener('change', function(e) {
+      const newFields = document.getElementById('newAddressFields');
+      if (newFields) newFields.style.display = e.target.checked ? 'block' : 'none';
+      if (e.target.checked) {
+        document.querySelectorAll('input[name="savedAddress"]').forEach(r => r.checked = false);
+        selectedAddressText = '';
+      } else {
+        const checkedRadio = document.querySelector('input[name="savedAddress"]:checked');
+        if (checkedRadio) selectedAddressText = checkedRadio.value;
+        else if (savedAddresses.length) selectedAddressText = savedAddresses[0].address_text;
+      }
+      updateDeliveryInfo();
+    });
+  }
+}
+
+function confirmOrder() {
+  if (cart.length === 0) { alert('Your cart is empty!'); return; }
+  const name = document.getElementById('name').value.trim();
+  if (!name) { alert('Please enter your full name.'); return; }
+  const deliveryAddr = getFinalDeliveryAddress();
+  if (!deliveryAddr) { alert('Please provide a delivery address.'); return; }
+updateDeliveryInfo();
+currentTotal = calculateOrderTotal();
+const modalAmount = document.getElementById('modal-amount-to-pay');
+if (modalAmount) modalAmount.innerText = 'Total: ₱' + currentTotal.toFixed(2);
+  const modal = document.getElementById('gcash-modal');
+  if (modal) modal.style.display = 'block';
+}
+
+function closeModal() {
+  const modal = document.getElementById('gcash-modal');
+  if (modal) modal.style.display = 'none';
+}
+
+async function submitPayment() {
+  const ref  = document.getElementById('reference-number').value.trim();
+  const file = document.getElementById('payment-proof').files[0];
+  const btn  = document.getElementById('submitPayBtn');
+
+  if (!ref)              { alert('Please enter your GCash reference number.'); return; }
+  if (ref.length !== 13) { alert('GCash reference number must be exactly 13 digits.'); return; }
+  if (!file)             { alert('Please upload a screenshot of your payment.'); return; }
+  if (!getToken())       { if (confirm('You must be signed in to place an order. Sign in now?')) location.href = 'signin.html'; return; }
+
+updateDeliveryInfo();
+currentTotal = calculateOrderTotal();
+const vatInclusiveTotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+  btn.disabled = true; btn.textContent = 'Submitting…';
+
+  const deliveryAddress = getFinalDeliveryAddress();
+  const items = cart.map(i => ({
+    item_name:  i.name,
+    base_name:  i.name.split(' (')[0],
+    unit_price: i.price,
+    quantity:   i.quantity
+  }));
+
+  const fd = new FormData();
+  fd.append('customer_name',    document.getElementById('name').value.trim());
+  fd.append('delivery_address', deliveryAddress);
+  fd.append('is_different_address', '0');
+  fd.append('delivery_area',    deliveryArea);
+  fd.append('delivery_fee',     deliveryFee.toString());
+fd.append('tax_rate', discountApplied ? '0' : taxRate.toString());
+  fd.append('discount_amount',  discountAmount.toString());
+  fd.append('notes',            document.getElementById('notes').value.trim());
+  fd.append('payment_method',   'gcash');
+  fd.append('gcash_reference',  ref);
+  fd.append('items',            JSON.stringify(items));
+  fd.append('payment_proof',    file);
+  fd.append('discount_type',    discountApplied ? discountType : '');
+  fd.append('discount_id_number', discountApplied ? discountIdNumber : '');
+  if (discountApplied && discountIdPhotoFile) fd.append('discount_id_photo', discountIdPhotoFile);
+
+  try {
+    const res  = await apiFetch(`${API}/orders.php?action=place`, { method: 'POST', body: fd });
+    const data = await res.json();
+    if (data.success) {
+      closeModal();
+      showWebReceipt(data);
+      if (document.getElementById('saveNewAddress') && document.getElementById('saveNewAddress').checked) {
+        const newAddr = document.getElementById('newAddressText').value.trim();
+        if (newAddr) {
+          try {
+            await apiFetch(`${API}/address.php?action=add`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ address_text: newAddr, label: 'Saved from order', is_default: 0 })
+            });
+          } catch(e) { console.error('Could not save address', e); }
+        }
+      }
+      cart = []; saveCart(); updateCartCount(); updateCartDisplay();
+      document.getElementById('notes').value = '';
+      document.getElementById('reference-number').value = '';
+      document.getElementById('payment-proof').value = '';
+      const banner = document.getElementById('successBanner');
+      if (banner) {
+        banner.innerHTML = `🎉 Order <strong>${data.order_code}</strong> placed! Total: ₱${parseFloat(data.total).toFixed(2)}. <a href="profile.html">View order status →</a>`;
+        banner.style.display = 'block';
+        banner.scrollIntoView({ behavior: 'smooth' });
+      }
+    } else {
+      if (res.status === 401) { if (confirm('Please sign in to place an order. Go to sign in?')) location.href = 'signin.html'; }
+      else alert(data.message || 'Failed to place order.');
+    }
+  } catch (err) {
+    alert('Network error. Is XAMPP running?');
+  } finally {
+    btn.disabled = false; btn.textContent = 'Submit Payment';
+  }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  updateCartCount();
+  updateCartDisplay();
+  calculateOrderTotal();
+  loadSavedAddresses();
+  initAddressEvents();
+  checkSession().then(session => {
+    if (session && session.type === 'customer') {
+      const nameInput = document.getElementById('name');
+      if (nameInput && session.user)
+        nameInput.value = `${session.user.first_name || ''} ${session.user.last_name || ''}`.trim();
+    }
+  });
+});
+
+function showWebReceipt(data) {
+  const vatIncl = cart.reduce((s, i) => s + i.price * i.quantity, 0);
+  const sub     = discountApplied ? vatIncl / 1.12 : vatIncl / 1.12;
+  const vat     = discountApplied ? 0 : vatIncl - sub;
+  const disc    = discountApplied ? sub * 0.20 : 0;
+  const total   = parseFloat(data.total);
+
+  let itemRows = cart.map(i => `
+    <tr>
+      <td style="padding:7px 0;font-size:14px;color:#333">${i.name}</td>
+      <td style="padding:7px 0;font-size:14px;color:#666;text-align:center">${i.quantity}</td>
+      <td style="padding:7px 0;font-size:14px;color:#333;text-align:right">₱${(i.price * i.quantity).toFixed(2)}</td>
+    </tr>`).join('');
+
+  document.getElementById('receipt-modal-body').innerHTML = `
+    <div style="background:#f8f5f0;border-radius:10px;padding:14px 18px;margin-bottom:20px;font-size:13px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:5px">
+        <span style="color:#888">Order Code</span>
+        <strong style="color:#c49a6c">${data.order_code}</strong>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:5px">
+        <span style="color:#888">Date</span>
+        <span style="color:#555">${new Date().toLocaleString()}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between">
+        <span style="color:#888">Payment</span>
+        <span style="color:#555">GCash</span>
+      </div>
+    </div>
+    <table style="width:100%;border-collapse:collapse;margin-bottom:16px">
+      <thead>
+        <tr style="border-bottom:2px solid #f0e8de">
+          <th style="text-align:left;color:#888;font-size:11px;text-transform:uppercase;padding-bottom:7px">Item</th>
+          <th style="text-align:center;color:#888;font-size:11px;text-transform:uppercase;padding-bottom:7px">Qty</th>
+          <th style="text-align:right;color:#888;font-size:11px;text-transform:uppercase;padding-bottom:7px">Price</th>
+        </tr>
+      </thead>
+      <tbody>${itemRows}</tbody>
+    </table>
+    <table style="width:100%;border-collapse:collapse;border-top:1px solid #f0e8de">
+      <tr><td colspan="2" style="color:#666;font-size:13px;padding:4px 0">Subtotal (VAT ex.)</td><td style="text-align:right;color:#666;font-size:13px">₱${sub.toFixed(2)}</td></tr>
+      <tr><td colspan="2" style="color:#666;font-size:13px;padding:4px 0">VAT</td><td style="text-align:right;color:${discountApplied?'#28a745':'#666'};font-size:13px">${discountApplied?'Exempted':'₱'+vat.toFixed(2)}</td></tr>
+      <tr><td colspan="2" style="color:#666;font-size:13px;padding:4px 0">Delivery Fee</td><td style="text-align:right;color:#666;font-size:13px">₱${deliveryFee.toFixed(2)}</td></tr>
+      ${disc > 0 ? `<tr><td colspan="2" style="color:#28a745;font-size:13px;padding:4px 0">Discount (SC/PWD)</td><td style="text-align:right;color:#28a745;font-size:13px">-₱${disc.toFixed(2)}</td></tr>` : ''}
+      <tr style="border-top:2px solid #f0e8de">
+        <td colspan="2" style="color:#2f3133;font-size:16px;font-weight:700;padding-top:10px">Total</td>
+        <td style="text-align:right;color:#c49a6c;font-size:18px;font-weight:700;padding-top:10px">₱${total.toFixed(2)}</td>
+      </tr>
+    </table>
+    <div style="background:#fff8e1;border-left:4px solid #c49a6c;border-radius:4px;padding:10px 14px;margin-top:18px;font-size:12px;color:#856404">
+      📧 A receipt has been sent to your email. Check <em>My Orders</em> for status updates.
+    </div>`;
+
+  document.getElementById('receipt-modal').style.display = 'block';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In - Coffee Chapters</title>
+  <link rel="stylesheet" href="signin.css">
+  <link rel="stylesheet" href="mobileresponsiveness.css">
+  <link href="https://fonts.googleapis.com/css2?family=Clicker+Script&family=Playfair+Display:wght@400;500;600&family=Sanchez&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
+  <style>.err{color:#e74c3c;font-size:.87rem;margin-top:8px;display:none}.btn-submit:disabled{opacity:.6;cursor:not-allowed}</style>
+</head>
+<body class="sign-in">
+<header><nav class="navbar">
+  <div class="logo-container">
+    <img src="IMAGES/cc-logo.png" alt="Logo" class="logo-img" onclick="location.href='index.html'">
+    <span class="logo-text">Coffee Chapters</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="cart.html" class="cart-link">🛒(<span id="cart-count">0</span>)</a></li>
+  </ul>
+  <div class="nav">
+    <button onclick="location.href='signin.html'" class="btn-signin">Sign in</button>
+    <button onclick="location.href='signup.html'" class="btn-signup">Sign Up</button>
+  </div>
+</nav></header>
+<div class="hamburger" id="hamburger">&#9776;</div>
+<div id="side-menu"><ul>
+  <li><a href="index.html">Home</a></li><li><a href="menu.html">Menu</a></li>
+  <li><button onclick="location.href='signin.html'" class="sign-in-btn">Sign in</button></li>
+  <li><button onclick="location.href='signup.html'" class="sign-up-btn">Sign Up</button></li>
+</ul></div>
+
+<section class="login-section" style="background-image:url('IMAGES/signinbg.jpeg')">
+  <div class="login-form">
+    <div class="tabs">
+      <button class="tab active" onclick="location.href='signin.html'">Sign In</button>
+      <button class="tab" onclick="location.href='signup.html'">Sign Up</button>
+    </div>
+    <form id="signinForm">
+      <label>Email</label>
+      <input type="email" id="email" placeholder="Enter your email" required>
+      <label>Password</label>
+      <div class="password-container">
+        <input type="password" id="password" placeholder="Enter your password" required>
+        <button type="button" class="toggle-pass" id="togglePass">👁️</button>
+      </div>
+      <p class="err" id="errMsg"></p>
+      <button type="submit" class="btn-submit" id="submitBtn">Sign In</button>
+      <div class="options">
+        <span></span>
+        <a href="#">Forgot Password?</a>
+      </div>
+      <p style="text-align:center;margin-top:14px;font-size:.85rem">
+        Admin? <a href="admin-login.html">Admin Login →</a>
+      </p>
+    </form>
+  </div>
+  <div class="carousel">
+    <img src="IMAGES/Property 1=carousel img 1.jpg" class="carousel-slide active" alt="">
+    <img src="IMAGES/Property 1=carousel img 2.jpg" class="carousel-slide" alt="">
+    <img src="IMAGES/Property 1=carousel img 3.jpg" class="carousel-slide" alt="">
+    <div class="dots"><span class="dot active"></span><span class="dot"></span><span class="dot"></span></div>
+  </div>
+</section>
+
+<footer class="footer-socials">
+  <div class="footer-container">
+    <div class="footer-column about">
+      <img src="IMAGES/cc-logo.png" style="width:100px" alt="logo"><h3>Coffee Chapters</h3>
+      <h4>Where every cup tells a story and every book opens a new chapter of discovery.</h4>
+      <ul class="social-links">
+        <li><a href="https://facebook.com/coffeechapters" target="_blank"><i class="fab fa-facebook-f"></i> Coffee Chapters</a></li>
+        <li><a href="https://instagram.com/coffeechapters_" target="_blank"><i class="fab fa-instagram"></i> @coffeechapters_</a></li>
+      </ul>
+    </div>
+    <div class="footer-column"><h3>Quick Links</h3><ul>
+      <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+      <li><a href="menu.html"><i class="fas fa-concierge-bell"></i> Menu</a></li>
+    </ul></div>
+    <div class="footer-column"><h3>Contact us</h3>
+      <p><a href="mailto:CoffeeChapters2025@gmail.com"><i class="fas fa-envelope"></i> CoffeeChapters2025@gmail.com</a></p>
+      <p><a href="tel:09562343143"><i class="fas fa-phone"></i> 09562343143</a></p>
+    </div>
+  </div>
+  <div class="footer-bottom">© COPYRIGHT 2025 COFFEE CHAPTERS ALL RIGHTS RESERVED.</div>
+</footer>
+
+<script src="script.js"></script>
+<script src="cc.js"></script>
+<script>
+  document.getElementById('hamburger').addEventListener('click', () => document.getElementById('side-menu').classList.toggle('open'));
+  window.addEventListener('click', e => {
+    const sm = document.getElementById('side-menu');
+    if (sm && !sm.contains(e.target) && !document.getElementById('hamburger').contains(e.target))
+      sm.classList.remove('open');
+  });
+  document.getElementById('togglePass').addEventListener('click', () => {
+    const i = document.getElementById('password');
+    i.type = i.type === 'password' ? 'text' : 'password';
+  });
+
+  document.getElementById('signinForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const err = document.getElementById('errMsg');
+    const btn = document.getElementById('submitBtn');
+    err.style.display = 'none';
+    btn.disabled = true; btn.textContent = 'Signing in…';
+    try {
+      const res  = await fetch(`${API}/auth.php?action=login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email:    document.getElementById('email').value.trim(),
+          password: document.getElementById('password').value
+        })
+      });
+      const data = await res.json();
+      if (data.success) {
+        setToken(data.token);
+        location.href = 'profile.html';
+      } else {
+        err.textContent = data.message || 'Sign in failed.';
+        err.style.display = 'block';
+      }
+    } catch {
+      err.textContent = 'Network error. Is XAMPP running?';
+      err.style.display = 'block';
+    } finally {
+      btn.disabled = false; btn.textContent = 'Sign In';
+    }
+  });
+
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('verified') === '1') {
+    // Show a success toast or banner
+    const banner = document.createElement('div');
+    banner.style.cssText = 'position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#27ae60;color:#fff;padding:14px 28px;border-radius:10px;font-weight:600;z-index:9999;box-shadow:0 4px 16px rgba(0,0,0,.2)';
+    banner.textContent = '✓ Email verified! You can now sign in.';
+    document.body.appendChild(banner);
+    setTimeout(() => banner.remove(), 5000);
+  }
+</script>
+</body></html>

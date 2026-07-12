@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coffee Chapters - Menu</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lato:wght@300;400;700&family=Tangerine:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="signin.css">
+  <link rel="stylesheet" href="mobileresponsiveness.css">
+  <style>
+    body {
+      background: #1f150e url("IMAGES/homebg.jpeg") center top / cover fixed no-repeat !important;
+    }
+    .menu-section {
+      background: #1f150e url("IMAGES/homebg.jpeg") center top / cover fixed no-repeat !important;
+      min-height: 100vh !important;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="logo-container">
+        <img src="IMAGES/cc-logo.png" class="logo-img" alt="Coffee Chapters" onclick="window.location.href='index.html';">
+        <div class="logo-text">Coffee Chapters</div>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html" class="active">Menu</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="cart.html" class="cart-link"><i class="fas fa-shopping-cart"></i> (<span id="cart-count">0</span>)</a></li>
+      </ul>
+      <div class="nav">
+        <button onclick="window.location.href='signin.html'" class="btn-signin">Sign in</button>
+        <button onclick="window.location.href='signup.html'" class="btn-signup">Sign Up</button>
+      </div>
+    </nav>
+  </header>
+
+  <div class="hamburger" id="hamburger">&#9776;</div>
+  <div id="side-menu">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="cart.html" class="cart-link"><i class="fas fa-shopping-cart"></i> (<span id="cart-count">0</span>)</a></li>
+      <li><button onclick="window.location.href='signin.html'" class="sign-in-btn">Sign in</button></li>
+      <li><button onclick="window.location.href='signup.html'" class="sign-up-btn">Sign Up</button></li>
+    </ul>
+  </div>
+
+  <main class="menu-section" style="background:#1f150e url('IMAGES/homebg.jpeg') center top / cover fixed no-repeat !important;">
+    <h1>Our Menu</h1>
+    <div class="search-container">
+      <input type="text" id="menu-search" placeholder="Search for items..." oninput="filterMenu()">
+    </div>
+    <div id="menu-content">
+      <div class="loading">Loading menu...</div>
+    </div>
+  </main>
+
+  <footer class="footer-socials">
+    <div class="footer-container">
+      <div class="footer-column about">
+        <img src="IMAGES/cc-logo.png" alt="Coffee Chapters Logo" style="width: 100px;">
+        <h3>Coffee Chapters</h3>
+        <h4>Where every cup tells a story and every book<br>opens a new chapter of discovery.</h4>
+      </div>
+      <div class="footer-column">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+          <li><a href="menu.html"><i class="fas fa-concierge-bell"></i> Menu</a></li>
+        </ul>
+      </div>
+      <div class="footer-column" id="contact">
+        <h3>Contact us</h3>
+        <p><a href="mailto:CoffeeChapters2025@gmail.com"><i class="fas fa-envelope"></i> CoffeeChapters2025@gmail.com</a></p>
+        <p><a href="tel:09562343143"><i class="fas fa-phone"></i> 09562343143</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">COPYRIGHT 2025 COFFEE CHAPTERS ALL RIGHTS RESERVED.</div>
+  </footer>
+
+  <div id="beverage-modal-overlay" class="bev-modal-overlay" onclick="closeBeverageModal(event)">
+    <div class="bev-modal" id="beverage-modal">
+      <div class="bev-modal-header">
+        <div class="bev-modal-item-img-wrap"><img id="bev-modal-img" src="" alt=""></div>
+        <div class="bev-modal-item-info">
+          <p class="bev-modal-item-name" id="bev-modal-name"></p>
+          <p class="bev-modal-base-label">Base price (Medium)</p>
+          <p class="bev-modal-price" id="bev-modal-price"></p>
+        </div>
+        <button class="bev-modal-close" onclick="closeBeverageModal()">&#x2715;</button>
+      </div>
+      <div class="bev-modal-section">
+        <div class="bev-modal-section-label"><span class="bev-section-icon">Cup</span> Size</div>
+        <div class="bev-pill-group" id="group-size">
+          <button class="bev-pill selected" data-group="size" data-value="Medium" data-extra="0" onclick="selectPill(this)">Medium <span class="bev-pill-note">Base</span></button>
+          <button class="bev-pill" data-group="size" data-value="Large" data-extra="20" onclick="selectPill(this)">Large <span class="bev-pill-note add">+PHP 20</span></button>
+        </div>
+      </div>
+      <div class="bev-modal-section">
+        <div class="bev-modal-section-label"><span class="bev-section-icon">Shot</span> Espresso Shot</div>
+        <div class="bev-pill-group" id="group-shot">
+          <button class="bev-pill selected" data-group="shot" data-value="Regular" data-extra="0" onclick="selectPill(this)">Regular <span class="bev-pill-note">Base</span></button>
+          <button class="bev-pill" data-group="shot" data-value="Extra Shot" data-extra="25" onclick="selectPill(this)">Extra Shot <span class="bev-pill-note add">+PHP 25</span></button>
+        </div>
+      </div>
+      <div class="bev-modal-section">
+        <div class="bev-modal-section-label">Sweetness</div>
+        <div class="bev-pill-group" id="group-sweet">
+          <button class="bev-pill selected" data-group="sweet" data-value="Normal" data-extra="0" onclick="selectPill(this)">Normal</button>
+          <button class="bev-pill" data-group="sweet" data-value="Less Sugar" data-extra="0" onclick="selectPill(this)">Less Sugar</button>
+          <button class="bev-pill" data-group="sweet" data-value="More Sugar" data-extra="0" onclick="selectPill(this)">More Sugar</button>
+        </div>
+      </div>
+      <div class="bev-modal-section">
+        <div class="bev-modal-section-label">Milk</div>
+        <div class="bev-pill-group" id="group-milk">
+          <button class="bev-pill selected" data-group="milk" data-value="Whole Milk" data-extra="0" onclick="selectPill(this)">Whole Milk</button>
+          <button class="bev-pill" data-group="milk" data-value="Non-fat Milk" data-extra="0" onclick="selectPill(this)">Non-fat Milk</button>
+        </div>
+      </div>
+      <div class="bev-modal-footer">
+        <div class="bev-modal-total-row">
+          <span class="bev-modal-total-label">Total</span>
+          <span class="bev-modal-total-amount" id="bev-modal-total">PHP 0</span>
+        </div>
+        <button class="bev-add-to-cart-btn" id="bev-add-btn" onclick="confirmBeverageAdd()">
+          <span>Add to Cart</span>
+          <span class="bev-cart-icon"><i class="fas fa-shopping-cart"></i></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="cc.js"></script>
+  <script src="script.js"></script>
+  <script>
+    let menuData = [];
+    const productDescriptions = {
+      'Iced Spanish Latte': 'Smooth iced espresso with creamy milk and a sweet Spanish-style finish.',
+      'Iced Almond Mocha': 'Chocolate espresso over ice with almond notes and milk.',
+      'Iced Strawberry Latte': 'Iced milk latte layered with bright strawberry sweetness.',
+      'Iced Tiramisu Cream Cafe': 'Iced coffee topped with tiramisu-inspired cream.',
+      'Iced Vanilla Latte': 'Chilled espresso and milk with a soft vanilla finish.',
+      'Iced Hazelnut Macchiato': 'Layered iced macchiato with nutty hazelnut syrup.',
+      'Iced Dirty Matcha': 'Earthy matcha milk poured with a bold espresso shot.',
+      'Choco Java Chip Frappe': 'Blended coffee frappe with chocolate and java chips.',
+      'Oreo Frappe': 'Creamy blended frappe with crushed Oreo cookies.',
+      'Yogurt Capsule Frappe': 'Tangy yogurt frappe blended smooth and cold.',
+      'Dirty Matcha Frappe': 'Blended matcha frappe finished with espresso depth.',
+      'Hot Strawberry Latte': 'Warm milk latte with sweet strawberry flavor.',
+      'Hot Fresh Steamed Milk': 'Comforting steamed milk served warm and silky.',
+      'Hot Caramel Macchiato': 'Warm espresso drink with milk and caramel sweetness.',
+      'Hot Chocolate': 'Classic hot cocoa with a rich, creamy taste.',
+      'Hot Tiramisu Cream Cafe': 'Warm coffee with tiramisu-style cream notes.',
+      'Apple Lemonade Fruit Tea': 'Crisp apple fruit tea balanced with lemonade.',
+      'Beef Tapa Meal': 'Savory beef tapa meal served as a hearty rice plate.',
+      'Chicken Adobo Meal': 'Classic chicken adobo meal with comforting savory sauce.'
+    };
+    const nonBeverageCategories = ['Meals', 'Pasta', 'Pastries', 'Pastries & Desserts', 'Holiday Flavors'];
+
+    function money(value) {
+      return `PHP ${parseFloat(value || 0).toFixed(2)}`;
+    }
+
+    function descriptionFor(item) {
+      return item.description || productDescriptions[item.name] || 'A Coffee Chapters favorite prepared fresh for your order.';
+    }
+
+    function normalizeImageUrl(url) {
+      if (!url) return 'IMAGES/cc-logo.png';
+      // Fix double backend path
+      url = url.replace('/backend/backend/uploads/', '/backend/uploads/');
+      // If the URL is absolute (starts with /), make it relative by extracting just the backend/uploads part
+      const uploadsMatch = url.match(/backend\/uploads\/menu_images\/.+$/);
+      if (uploadsMatch) {
+        return uploadsMatch[0];
+      }
+      return url;
+    }
+
+    async function loadMenu() {
+      const container = document.getElementById('menu-content');
+      try {
+        const response = await fetch('backend/api/menu.php?action=list');
+        const data = await response.json();
+        if (!data.success) throw new Error(data.message || 'Failed');
+        menuData = data.categories || [];
+        renderMenu(menuData);
+      } catch (error) {
+        container.innerHTML = '<p class="error">Error loading menu. Please check that XAMPP and MySQL are running.</p>';
+      }
+    }
+
+    function renderMenu(categories) {
+      const container = document.getElementById('menu-content');
+      container.innerHTML = '';
+
+      const visibleCategories = categories
+        .map(category => ({ ...category, items: (category.items || []).filter(item => parseInt(item.is_available, 10) === 1) }))
+        .filter(category => category.items.length > 0);
+
+      if (!visibleCategories.length) {
+        container.innerHTML = '<p class="empty-msg">No menu items available yet.</p>';
+        return;
+      }
+
+      visibleCategories.forEach(category => {
+        const categoryDiv = document.createElement('section');
+        categoryDiv.className = 'menu-category';
+
+        const categoryTitle = document.createElement('h2');
+        categoryTitle.className = 'menu-category-title';
+        categoryTitle.style.cssText = "color:#fff;padding-bottom:20px;font-size:550%;font-family:'Tangerine', cursive;font-weight:700;line-height:1;text-shadow:#40362d 2px 2px 2px;";
+        categoryTitle.textContent = category.name;
+        categoryDiv.appendChild(categoryTitle);
+
+        const menuGrid = document.createElement('div');
+        menuGrid.className = 'menu-grid';
+
+        category.items.forEach(item => {
+          const card = document.createElement('article');
+          card.className = 'menu-card';
+
+          const img = document.createElement('img');
+          img.src = normalizeImageUrl(item.image_url);
+          img.alt = item.name;
+          img.loading = 'lazy';
+          img.onerror = () => { img.src = 'IMAGES/cc-logo.png'; };
+          card.appendChild(img);
+
+          const price = document.createElement('p');
+          price.className = 'menu-price';
+          price.textContent = money(item.base_price);
+          card.appendChild(price);
+
+          const name = document.createElement('p');
+          name.className = 'menu-item-name';
+          name.textContent = item.name;
+          card.appendChild(name);
+
+          const desc = document.createElement('p');
+          desc.className = 'menu-description';
+          desc.textContent = descriptionFor(item);
+          card.appendChild(desc);
+
+          const button = document.createElement('button');
+          const isBeverage = parseInt(item.is_beverage, 10) === 1 && !nonBeverageCategories.includes(category.name);
+          button.className = isBeverage ? 'btn-add-beverage' : '';
+          button.innerHTML = isBeverage ? '<span>Customize &amp; Add</span>' : '<h3>+</h3>';
+          button.onclick = () => {
+            if (isBeverage) openBeverageModal(item.name, parseFloat(item.base_price), normalizeImageUrl(item.image_url));
+            else addToCart(item.name, parseFloat(item.base_price));
+          };
+          card.appendChild(button);
+          menuGrid.appendChild(card);
+        });
+
+        categoryDiv.appendChild(menuGrid);
+        container.appendChild(categoryDiv);
+      });
+    }
+
+    function filterMenu() {
+      const searchTerm = document.getElementById('menu-search').value.toLowerCase().trim();
+      const filteredCategories = menuData.map(category => ({
+        ...category,
+        items: (category.items || []).filter(item =>
+          item.name.toLowerCase().includes(searchTerm) ||
+          descriptionFor(item).toLowerCase().includes(searchTerm)
+        )
+      })).filter(category => category.items.length > 0);
+      renderMenu(filteredCategories);
+    }
+
+    document.getElementById('hamburger').addEventListener('click', () => {
+      document.getElementById('side-menu').classList.toggle('open');
+    });
+    window.addEventListener('click', e => {
+      const sideMenu = document.getElementById('side-menu');
+      const hamburger = document.getElementById('hamburger');
+      if (!sideMenu.contains(e.target) && !hamburger.contains(e.target)) sideMenu.classList.remove('open');
+    });
+    document.addEventListener('DOMContentLoaded', loadMenu);
+  </script>
+</body>
+</html>

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>My Profile — Coffee Chapters</title>
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="mobileresponsiveness.css">
+  <link href="https://fonts.googleapis.com/css2?family=Clicker+Script&family=Playfair+Display:wght@400;500;600&family=Sanchez&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    body { visibility: hidden; }
+    body.ready { visibility: visible; }
+    body{background:#f5f0eb}
+    .profile-wrap{max-width:1100px;margin:100px auto 60px;padding:0 20px;display:grid;grid-template-columns:270px 1fr;gap:24px}
+    @media(max-width:768px){.profile-wrap{grid-template-columns:1fr;margin-top:80px}}
+    .card{background:#fff;border-radius:16px;padding:28px;box-shadow:0 4px 20px rgba(0,0,0,.07)}
+    .sidebar{height:fit-content}
+    .av-wrap{position:relative;display:inline-block;margin-bottom:14px}
+    .av-wrap img{width:90px;height:90px;border-radius:50%;object-fit:cover;border:3px solid #c49a6c}
+    .sidebar h2{font-family:'Playfair Display',serif;font-size:1.1rem;color:#2f3133}
+    .sidebar p{color:#888;font-size:.83rem;margin:3px 0}
+    .stats-row{display:flex;justify-content:space-around;margin:16px 0;padding:14px 0;border-top:1px solid #f0e9e0;border-bottom:1px solid #f0e9e0}
+    .stat .v{font-weight:700;font-size:1.2rem;color:#c49a6c}.stat .l{font-size:.73rem;color:#aaa}
+    .snav{list-style:none;padding:0;margin:0;text-align:left}
+    .snav li{padding:10px 12px;border-radius:8px;cursor:pointer;font-size:.88rem;color:#555;display:flex;align-items:center;gap:9px}
+    .snav li:hover,.snav li.active{background:#f5f0eb;color:#c49a6c;font-weight:600}
+    .snav li i{width:16px}
+    .btn-out{width:100%;margin-top:18px;padding:10px;background:#fff;border:1.5px solid #e74c3c;color:#e74c3c;border-radius:8px;cursor:pointer;font-weight:600}
+    .btn-out:hover{background:#e74c3c;color:#fff}
+    .main-panels{display:flex;flex-direction:column;gap:20px}
+    .panel{display:none}.panel.active{display:block}
+    .panel-title{font-family:'Playfair Display',serif;font-size:1rem;color:#2f3133;margin:0 0 18px;padding-bottom:10px;border-bottom:2px solid #f5f0eb;display:flex;align-items:center;gap:8px}
+    .panel-title i{color:#c49a6c}
+    .tab-strip{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+    .tb{padding:6px 16px;border-radius:20px;border:1.5px solid #e0d6cc;background:#fff;color:#888;font-size:.83rem;cursor:pointer}
+    .tb.active{background:#2f3133;color:#fff;border-color:#2f3133}
+    .order-card{border:1.5px solid #f0e9e0;border-radius:10px;padding:14px;margin-bottom:10px}
+    .order-card:hover{border-color:#c49a6c}
+    .oh{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+    .oc{font-weight:700;color:#2f3133;font-size:.93rem}
+    .od{font-size:.76rem;color:#aaa}
+    .badge{padding:3px 9px;border-radius:20px;font-size:.72rem;font-weight:700;text-transform:uppercase}
+    .s-pending{background:#fff3cd;color:#856404}.s-preparing{background:#cfe2ff;color:#084298}
+    .s-completed{background:#d1e7dd;color:#0a3622}.s-cancelled{background:#f8d7da;color:#842029}
+    .oi{font-size:.83rem;color:#666;margin:6px 0}
+    .of{display:flex;justify-content:space-between;align-items:center;margin-top:8px;flex-wrap:wrap;gap:6px}
+    .ot{font-weight:700;color:#c49a6c}
+    .btn-rate{background:none;border:1.5px solid #c49a6c;color:#c49a6c;padding:5px 13px;border-radius:20px;font-size:.78rem;cursor:pointer;font-weight:600}
+    .btn-rate:hover{background:#c49a6c;color:#fff}
+    .top-item{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f0e9e0}
+    .top-item:last-child{border-bottom:none}
+    .ti-n{font-weight:600;color:#2f3133}.ti-c{color:#c49a6c;font-weight:700}
+    .fg{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+    .fg label{font-size:.8rem;color:#888;font-weight:600}
+    .fg input,.fg textarea{padding:9px 11px;border:1.5px solid #e0d6cc;border-radius:8px;font-size:.91rem;font-family:inherit}
+    .fg input:focus,.fg textarea:focus{border-color:#c49a6c;outline:none}
+    .btn-save{background:#2f3133;color:#fff;border:none;padding:10px 22px;border-radius:8px;font-weight:600;cursor:pointer}
+    .btn-save:hover{background:#c49a6c}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    @media(max-width:600px){.form-row{grid-template-columns:1fr}}
+    .fmsg{font-size:.83rem;margin-bottom:8px;display:none}
+    /* Feedback modal */
+    .fb-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9999;align-items:center;justify-content:center}
+    .fb-overlay.show{display:flex}
+    .fb-box{background:#fff;border-radius:16px;padding:30px;width:90%;max-width:420px}
+    .fb-box h3{font-family:'Playfair Display',serif;margin:0 0 6px}
+    .fb-box p{color:#888;font-size:.83rem;margin-bottom:14px}
+    .stars span{font-size:1.8rem;cursor:pointer;opacity:.3}.stars span.lit{opacity:1}
+    .fb-box textarea{width:100%;padding:10px;border:1.5px solid #e0d6cc;border-radius:8px;font-size:.9rem;font-family:inherit;resize:vertical;min-height:80px;box-sizing:border-box;margin-top:12px}
+    .fb-btns{display:flex;gap:10px;margin-top:14px}
+    .fb-btns button{flex:1;padding:10px;border:none;border-radius:8px;font-weight:600;cursor:pointer}
+    .fb-cancel{background:#f5f0eb;color:#555}.fb-submit{background:#2f3133;color:#fff}
+    .empty{text-align:center;padding:40px;color:#aaa}.empty i{font-size:2rem;display:block;margin-bottom:10px}
+    .spin{text-align:center;padding:30px;color:#aaa}
+  </style>
+</head>
+<body>
+<header><nav class="navbar">
+  <div class="logo-container"><img src="IMAGES/cc-logo.png" alt="Logo" class="logo-img" onclick="location.href='index.html'"><span class="logo-text">Coffee Chapters</span></div>
+  <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="menu.html">Menu</a></li><li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact</a></li><li><a href="cart.html" class="cart-link">🛒(<span id="cart-count">0</span>)</a></li></ul>
+  <div class="nav"><button onclick="ccLogout()" class="btn-signin">Sign Out</button></div>
+</nav></header>
+<div class="hamburger" id="hamburger">&#9776;</div>
+<div id="side-menu"><ul>
+  <li><a href="index.html">Home</a></li><li><a href="menu.html">Menu</a></li>
+  <li><a href="about.html">About Us</a></li><li><a href="contact.html">Contact</a></li>
+  <li><button onclick="ccLogout()" class="sign-in-btn">Sign Out</button></li>
+</ul></div>
+
+<div class="profile-wrap">
+  <!-- Sidebar -->
+  <aside class="card sidebar" style="text-align:center">
+    <div class="av-wrap">
+      <img id="avatarImg" src="https://ui-avatars.com/api/?background=c49a6c&color=fff&bold=true&rounded=true&size=90&name=U" alt="avatar">
+    </div>
+    <h2 id="sbName">Loading…</h2>
+    <p id="sbEmail"></p>
+    <p id="sbSince" style="font-size:.73rem"></p>
+    <div class="stats-row">
+      <div class="stat"><div class="v" id="sbOrders">—</div><div class="l">Orders</div></div>
+      <div class="stat"><div class="v" id="sbSpent">—</div><div class="l">Spent</div></div>
+    </div>
+    <ul class="snav">
+      <li class="active" onclick="showPanel('orders',this)"><i class="fas fa-receipt"></i> My Orders</li>
+      <li onclick="showPanel('most',this)"><i class="fas fa-fire"></i> Most Ordered</li>
+      <li onclick="showPanel('faves',this)"><i class="fas fa-star"></i> Favorites</li>
+      <li onclick="showPanel('edit',this)"><i class="fas fa-user-edit"></i> Edit Profile</li>
+      <li onclick="showPanel('pass',this)"><i class="fas fa-lock"></i> Change Password</li>
+      <li onclick="showPanel('address',this)"><i class="fas fa-map-marker-alt"></i> Address Book</li>
+    </ul>
+    <button class="btn-out" onclick="ccLogout()"><i class="fas fa-sign-out-alt"></i> Sign Out</button>
+  </aside>
+
+  <!-- Main panels -->
+  <main class="main-panels">
+    <!-- Orders -->
+    <div class="card panel active" id="panel-orders">
+      <h3 class="panel-title"><i class="fas fa-receipt"></i> My Orders</h3>
+      <div class="tab-strip">
+        <button class="tb active" onclick="setFilter('',this)">All</button>
+        <button class="tb" onclick="setFilter('pending',this)">Pending</button>
+        <button class="tb" onclick="setFilter('preparing',this)">Preparing</button>
+        <button class="tb" onclick="setFilter('completed',this)">Completed</button>
+        <button class="tb" onclick="setFilter('cancelled',this)">Cancelled</button>
+      </div>
+      <div id="ordersList"><div class="spin"><i class="fas fa-spinner fa-spin"></i></div></div>
+      <div id="ordersPager" style="text-align:center;margin-top:12px"></div>
+    </div>
+
+    <!-- Most Ordered -->
+    <div class="card panel" id="panel-most">
+      <h3 class="panel-title"><i class="fas fa-fire"></i> Most Ordered</h3>
+      <div id="mostList"><div class="spin"><i class="fas fa-spinner fa-spin"></i></div></div>
+    </div>
+
+    <!-- Favorites -->
+    <div class="card panel" id="panel-faves">
+      <h3 class="panel-title"><i class="fas fa-star"></i> Favorites (5-star Orders)</h3>
+      <div id="favesList"><div class="spin"><i class="fas fa-spinner fa-spin"></i></div></div>
+    </div>
+
+    <!-- Edit Profile -->
+    <div class="card panel" id="panel-edit">
+      <h3 class="panel-title"><i class="fas fa-user-edit"></i> Edit Profile</h3>
+      <div class="form-row">
+        <div class="fg"><label>First Name</label><input type="text" id="e_first"></div>
+        <div class="fg"><label>Last Name</label><input type="text" id="e_last"></div>
+      </div>
+      <div class="fg"><label>Phone</label><input type="tel" id="e_phone"></div>
+      <div class="fg"><label>Delivery Address</label><input type="text" id="e_addr"></div>
+      <div class="fg"><label>Bio</label><textarea id="e_bio" rows="3"></textarea></div>
+      <p class="fmsg" id="editMsg"></p>
+      <button class="btn-save" onclick="saveProfile()"><i class="fas fa-save"></i> Save Changes</button>
+    </div>
+
+    <!-- Change Password -->
+    <div class="card panel" id="panel-pass">
+      <h3 class="panel-title"><i class="fas fa-lock"></i> Change Password</h3>
+      <div class="fg"><label>Current Password</label><input type="password" id="p_cur"></div>
+      <div class="fg"><label>New Password (8+ chars)</label><input type="password" id="p_new"></div>
+      <div class="fg"><label>Confirm New Password</label><input type="password" id="p_conf"></div>
+      <p class="fmsg" id="passMsg"></p>
+      <button class="btn-save" onclick="changePass()"><i class="fas fa-key"></i> Update Password</button>
+    </div>
+
+    <!-- Address Book Panel -->
+<div class="card panel" id="panel-address">
+  <h3 class="panel-title"><i class="fas fa-map-marker-alt"></i> Address Book</h3>
+  <div id="addressList">
+    <div class="spin"><i class="fas fa-spinner fa-spin"></i> Loading addresses...</div>
+  </div>
+  <hr style="margin: 20px 0; border-color: #eee;">
+  <h4>Add New Address</h4>
+  <div class="fg">
+    <label>Label (e.g. Home, Office)</label>
+    <input type="text" id="newAddressLabel" placeholder="Home" value="Home">
+  </div>
+  <div class="fg">
+    <label>Address</label>
+    <textarea id="newAddressText" rows="2" placeholder="House no., street, barangay, city"></textarea>
+  </div>
+  <div class="fg">
+    <label class="checkbox-label">
+      <input type="checkbox" id="newAddressDefault"> Set as default
+    </label>
+  </div>
+  <button class="btn-save" id="saveAddressBtn" style="margin-top: 6px;"><i class="fas fa-plus-circle"></i> Save Address</button>
+  <p id="addressMsg" class="fmsg" style="margin-top: 12px;"></p>
+</div>
+  </main>
+</div>
+
+<!-- Feedback Modal -->
+<div class="fb-overlay" id="fbOverlay">
+  <div class="fb-box">
+    <h3>Rate Your Order</h3>
+    <p id="fbCode"></p>
+    <div class="stars" id="starRow">
+      <span onclick="setStar(1)">⭐</span><span onclick="setStar(2)">⭐</span>
+      <span onclick="setStar(3)">⭐</span><span onclick="setStar(4)">⭐</span><span onclick="setStar(5)">⭐</span>
+    </div>
+    <textarea id="fbComment" placeholder="Share your experience (optional)…"></textarea>
+    <p class="fmsg" id="fbMsg"></p>
+    <div class="fb-btns">
+      <button class="fb-cancel" onclick="closeFb()">Cancel</button>
+      <button class="fb-submit" onclick="submitFb()">Submit</button>
+    </div>
+  </div>
+</div>
+
+<footer class="footer-socials">
+  <div class="footer-container">
+    <div class="footer-column about"><img src="IMAGES/cc-logo.png" style="width:100px" alt="logo"><h3>Coffee Chapters</h3></div>
+    <div class="footer-column"><h3>Quick Links</h3><ul><li><a href="index.html">Home</a></li><li><a href="menu.html">Menu</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">© COPYRIGHT 2025 COFFEE CHAPTERS ALL RIGHTS RESERVED.</div>
+</footer>
+
+<script src="script.js"></script><script src="cc.js"></script>
+<script>
+let orderFilter='', orderPage=1, fbOrderId=null, fbRating=0;
+
+document.addEventListener('DOMContentLoaded', async ()=>{
+  const hb = document.getElementById('hamburger');
+  if (hb) hb.addEventListener('click',()=>document.getElementById('side-menu').classList.toggle('open'));
+
+  // No token at all — redirect immediately, page stays hidden
+  if (!getToken()) { location.href='signin.html'; return; }
+
+  // Verify token with server
+  const session = await checkSession();
+  if (!session || session.type !== 'customer') {
+    location.href='signin.html'; return;
+  }
+
+  // Token confirmed valid — now show the page
+  document.body.classList.add('ready');
+
+  await loadProfile();
+  loadOrders();
+});
+
+async function loadProfile() {
+  const res  = await apiFetch(`${API}/profile.php?action=get`);
+  const data = await res.json();
+  if (!data.success) { console.error('Profile load failed', data.message); return; }
+  const p=data.profile, s=p.stats;
+  document.getElementById('sbName').textContent  = p.first_name+' '+p.last_name;
+  document.getElementById('sbEmail').textContent = p.email;
+  document.getElementById('sbSince').textContent = 'Member since '+new Date(p.created_at).toLocaleDateString('en-PH',{year:'numeric',month:'long'});
+  document.getElementById('sbOrders').textContent= s.total_orders||0;
+  document.getElementById('sbSpent').textContent = '₱'+parseFloat(s.total_spent||0).toFixed(0);
+  if (p.avatar_url) document.getElementById('avatarImg').src=p.avatar_url;
+  else document.getElementById('avatarImg').src=`https://ui-avatars.com/api/?background=c49a6c&color=fff&bold=true&rounded=true&size=90&name=${encodeURIComponent(p.first_name+'+'+p.last_name)}`;
+  document.getElementById('e_first').value=p.first_name||'';
+  document.getElementById('e_last').value=p.last_name||'';
+  document.getElementById('e_phone').value=p.phone||'';
+  document.getElementById('e_addr').value=p.address||'';
+  document.getElementById('e_bio').value=p.bio||'';
+}
+
+function showPanel(name, el) {
+  document.querySelectorAll('.snav li').forEach(l=>l.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('panel-'+name).classList.add('active');
+  if(name==='orders') loadOrders();
+  if(name==='most')   loadMost();
+  if(name==='faves')  loadFaves();
+  if(name === 'address') loadAddresses();
+}
+
+function setFilter(s,btn){
+  orderFilter=s; orderPage=1;
+  document.querySelectorAll('.tb').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  loadOrders();
+}
+
+async function loadOrders(page=orderPage){
+  orderPage=page;
+  const el=document.getElementById('ordersList');
+  el.innerHTML='<div class="spin"><i class="fas fa-spinner fa-spin"></i></div>';
+  const qs=new URLSearchParams({action:'my',page,...(orderFilter?{status:orderFilter}:{})});
+  const res=await apiFetch(`${API}/orders.php?${qs}`);
+  const data=await res.json();
+  if(!data.orders?.length){el.innerHTML='<div class="empty"><i class="fas fa-coffee"></i><p>No orders yet. <a href="menu.html">Browse menu →</a></p></div>';return;}
+  el.innerHTML=data.orders.map(o=>`
+    <div class="order-card">
+      <div class="oh">
+        <span class="oc">${o.order_code}</span>
+        <span class="od">${new Date(o.created_at).toLocaleString('en-PH',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}</span>
+        <span class="badge s-${o.status}">${o.status}</span>
+      </div>
+      <div class="oi">${o.items.map(i=>`${i.item_name} ×${i.quantity}`).join(' · ')}</div>
+      <div class="of">
+        <span class="ot">₱${parseFloat(o.total_amount).toFixed(2)}</span>
+        ${o.status==='completed'
+          ? o.rating
+            ? `<span>${'⭐'.repeat(o.rating)}</span>`
+            : `<button class="btn-rate" onclick="openFb(${o.id},'${o.order_code}')"><i class="fas fa-star"></i> Rate Order</button>`
+          : ''}
+      </div>
+    </div>`).join('');
+  const pg=document.getElementById('ordersPager');
+  pg.innerHTML=data.total_pages>1?Array.from({length:data.total_pages},(_,i)=>`
+    <button onclick="loadOrders(${i+1})" style="margin:2px;padding:5px 12px;border-radius:6px;border:1.5px solid ${i+1===page?'#2f3133':'#ddd'};background:${i+1===page?'#2f3133':'#fff'};color:${i+1===page?'#fff':'#555'};cursor:pointer">${i+1}</button>`).join(''):'';
+}
+
+async function loadMost(){
+  const el=document.getElementById('mostList');
+  el.innerHTML='<div class="spin"><i class="fas fa-spinner fa-spin"></i></div>';
+  const res=await apiFetch(`${API}/profile.php?action=most_ordered`);
+  const data=await res.json();
+  if(!data.most_ordered?.length){el.innerHTML='<div class="empty"><i class="fas fa-coffee"></i><p>No data yet.</p></div>';return;}
+  el.innerHTML=data.most_ordered.map((m,i)=>`<div class="top-item"><span class="ti-n">${i+1}. ${m.base_name}</span><span class="ti-c">${m.times_ordered}× ordered</span></div>`).join('');
+}
+
+async function loadFaves(){
+  const el=document.getElementById('favesList');
+  el.innerHTML='<div class="spin"><i class="fas fa-spinner fa-spin"></i></div>';
+  const res=await apiFetch(`${API}/profile.php?action=favorites`);
+  const data=await res.json();
+  if(!data.favorites?.length){el.innerHTML='<div class="empty"><i class="fas fa-star"></i><p>No 5-star orders yet.</p></div>';return;}
+  el.innerHTML=data.favorites.map(o=>`
+    <div class="order-card">
+      <div class="oh"><span class="oc">${o.order_code}</span><span>${'⭐'.repeat(o.rating)}</span></div>
+      <div class="oi">${o.items.map(i=>i.item_name).join(' · ')}</div>
+      ${o.comment?`<p style="font-size:.82rem;color:#888;margin-top:6px">"${o.comment}"</p>`:''}
+    </div>`).join('');
+}
+
+async function saveProfile(){
+  const msg=document.getElementById('editMsg');
+  const res=await apiFetch(`${API}/profile.php?action=update`,{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({first_name:document.getElementById('e_first').value.trim(),last_name:document.getElementById('e_last').value.trim(),
+      phone:document.getElementById('e_phone').value.trim(),address:document.getElementById('e_addr').value.trim(),bio:document.getElementById('e_bio').value.trim()})});
+  const data=await res.json();
+  msg.textContent=data.message; msg.style.color=data.success?'#27ae60':'#e74c3c'; msg.style.display='block';
+  if(data.success) loadProfile();
+}
+
+async function changePass(){
+  const msg=document.getElementById('passMsg');
+  if(document.getElementById('p_new').value!==document.getElementById('p_conf').value){msg.textContent='Passwords do not match.';msg.style.color='#e74c3c';msg.style.display='block';return;}
+  const res=await apiFetch(`${API}/profile.php?action=update`,{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({current_password:document.getElementById('p_cur').value,new_password:document.getElementById('p_new').value})});
+  const data=await res.json();
+  msg.textContent=data.message; msg.style.color=data.success?'#27ae60':'#e74c3c'; msg.style.display='block';
+  if(data.success){document.getElementById('p_cur').value='';document.getElementById('p_new').value='';document.getElementById('p_conf').value='';}
+}
+
+function openFb(id,code){fbOrderId=id;fbRating=0;document.getElementById('fbCode').textContent='Order: '+code;document.getElementById('fbComment').value='';document.getElementById('fbMsg').style.display='none';document.querySelectorAll('#starRow span').forEach(s=>s.classList.remove('lit'));document.getElementById('fbOverlay').classList.add('show');}
+function closeFb(){document.getElementById('fbOverlay').classList.remove('show');}
+function setStar(n){fbRating=n;document.querySelectorAll('#starRow span').forEach((s,i)=>s.classList.toggle('lit',i<n));}
+async function submitFb(){
+  const msg=document.getElementById('fbMsg');
+  if(!fbRating){msg.textContent='Please select a rating.';msg.style.color='#e74c3c';msg.style.display='block';return;}
+  const res=await apiFetch(`${API}/feedback.php?action=submit`,{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({order_id:fbOrderId,rating:fbRating,comment:document.getElementById('fbComment').value.trim()})});
+  const data=await res.json();
+  if(data.success){closeFb();loadOrders();}
+  else{msg.textContent=data.message;msg.style.color='#e74c3c';msg.style.display='block';}
+}
+
+// ---- Address Book Functions ----
+async function loadAddresses() {
+  const container = document.getElementById('addressList');
+  try {
+    const res = await apiFetch(`${API}/address.php?action=list`);
+    const data = await res.json();
+    if (!data.success) throw new Error(data.message);
+    const addresses = data.addresses || [];
+    if (addresses.length === 0) {
+      container.innerHTML = '<div class="empty"><i class="fas fa-map-pin"></i><p>No saved addresses. Add one below.</p></div>';
+      return;
+    }
+    container.innerHTML = addresses.map(addr => `
+      <div class="address-item" style="border:1px solid #eee; border-radius: 12px; padding: 12px; margin-bottom: 12px; background: #fefef9;">
+        <strong>${escapeHtml(addr.label)}</strong>
+        ${addr.is_default ? '<span style="background:#c49a6c; color:white; padding:2px 8px; border-radius:20px; font-size:11px; margin-left:8px;">Default</span>' : ''}
+        <p style="margin: 6px 0 0; font-size: 14px; color:#555;">${escapeHtml(addr.address_text)}</p>
+        <div style="margin-top: 10px; display: flex; gap: 8px;">
+          ${!addr.is_default ? `<button onclick="setDefaultAddress(${addr.id})" class="btn-rate" style="background:#2f3133; color:white;">Set as default</button>` : ''}
+        </div>
+      </div>
+    `).join('');
+  } catch (err) {
+    container.innerHTML = '<div class="empty"><i class="fas fa-exclamation-triangle"></i><p>Failed to load addresses.</p></div>';
+  }
+}
+
+async function setDefaultAddress(id) {
+  try {
+    const res = await apiFetch(`${API}/address.php?action=set_default&id=${id}`, { method: 'GET' });
+    const data = await res.json();
+    if (data.success) {
+      toast('Default address updated', 'success');
+      loadAddresses();
+      // Also reload profile's main address if needed
+      loadProfile();
+    } else {
+      toast(data.message, 'error');
+    }
+  } catch (err) {
+    toast('Network error', 'error');
+  }
+}
+
+async function addNewAddress() {
+  const label = document.getElementById('newAddressLabel').value.trim() || 'Home';
+  const text = document.getElementById('newAddressText').value.trim();
+  const isDefault = document.getElementById('newAddressDefault').checked;
+  const msgEl = document.getElementById('addressMsg');
+
+  if (!text) {
+    msgEl.textContent = 'Address is required.';
+    msgEl.style.color = '#e74c3c';
+    msgEl.style.display = 'block';
+    return;
+  }
+  try {
+    const res = await apiFetch(`${API}/address.php?action=add`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ address_text: text, label, is_default: isDefault ? 1 : 0 })
+    });
+    const data = await res.json();
+    if (data.success) {
+      msgEl.textContent = 'Address saved!';
+      msgEl.style.color = '#27ae60';
+      msgEl.style.display = 'block';
+      document.getElementById('newAddressText').value = '';
+      document.getElementById('newAddressDefault').checked = false;
+      loadAddresses();
+      // If it's default, also refresh profile's main address
+      if (isDefault) loadProfile();
+      setTimeout(() => msgEl.style.display = 'none', 2000);
+    } else {
+      msgEl.textContent = data.message || 'Failed to save.';
+      msgEl.style.color = '#e74c3c';
+      msgEl.style.display = 'block';
+    }
+  } catch (err) {
+    msgEl.textContent = 'Network error';
+    msgEl.style.color = '#e74c3c';
+    msgEl.style.display = 'block';
+  }
+}
+
+function escapeHtml(str) {
+  if (!str) return '';
+  return str.replace(/[&<>]/g, function(m) {
+    if (m === '&') return '&amp;';
+    if (m === '<') return '&lt;';
+    if (m === '>') return '&gt;';
+    return m;
+  });
+}
+
+// Add event listener for the save button
+document.getElementById('saveAddressBtn')?.addEventListener('click', addNewAddress);
+</script>
+</body></html>
